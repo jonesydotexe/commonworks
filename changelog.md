@@ -1,5 +1,9 @@
 # Change history
 
+## 0.1.0-dev.6 · 16 December 2026
+
+[anthrosoftware DEV](https://github.com/jonesydotexe/anthrosoftware/tree/41e73000c4d6d00c93d1e2b22bc2a13b91ed4800/mytho) now hosts mytho as an optional design component and a separate portfolio. The original repository remains available for provenance and existing deployments. The portfolio accepts a local nlhe.poker changelog on request. Its optional metrics collector still uses GitHub.
+
 ## 0.1.0-dev.5 · 16 December 2026
 
 Added [D09](constitution.md) for review, covering representation, succession, reserved votes and conflicts. No governance change adopted.

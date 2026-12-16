@@ -1,4 +1,4 @@
-version = "0.1.0-dev.5"
+version = "0.1.0-dev.6"
 state = "DEV"
 as_of = 2026-12-16
 approval = "pending"
@@ -108,10 +108,10 @@ priority = "high"
 branches = ["MAIN"]
 repository = "jonesydotexe/anthrosoftware"
 main_commit = "c11a08eaea123b75ad46b00ff69ae660d282d2a9"
-dev_commit = "c11a08eaea123b75ad46b00ff69ae660d282d2a9"
-dev_files = 15
+dev_commit = "41e73000c4d6d00c93d1e2b22bc2a13b91ed4800"
+dev_files = 36
 github_license = "NOASSERTION"
-evidence = "Browser taxonomy viewer with CI validation"
+evidence = "Taxonomy viewer with optional mytho design files and standalone portfolio on dev"
 dependencies = []
 portfolio = "cels"
 proposed_inputs = ["rose"]
@@ -121,14 +121,14 @@ name = "mytho.software"
 area = "design"
 priority = "unspecified"
 branches = []
-repository = "jonesydotexe/mythosoftware"
-main_commit = "6c7e9f4dfa713c0be6f87cc53bac10bcfe5290d1"
-dev_commit = "6c7e9f4dfa713c0be6f87cc53bac10bcfe5290d1"
-dev_files = 21
-github_license = "NOASSERTION"
-evidence = "Static portfolio with generation and validation scripts"
-dependencies = ["nlhe.poker"]
-changelog_import = { phase = "generation", script = "scripts/generate-portfolio.mjs", ref = "main", path = "changelog.json" }
+component_of = "anthro.software"
+path = "mytho/"
+source_repository = "jonesydotexe/mythosoftware"
+source_commit = "ad646190b948c0ea04d8f4891adcab87a97ee91d"
+evidence = "DEV import with reusable CSS and a portfolio using local snapshots"
+dependencies = []
+optional_inputs = ["nlhe.poker"]
+changelog_import = { phase = "manual", script = "mytho/site/scripts/generate-portfolio.mjs", input = "local JSON file" }
 
 [projects."hfil"]
 name = "Human Functioning and Independent Living"
