@@ -1,6 +1,20 @@
 # CommonWorks
 
-**DEV · awaiting approval** · [Registry and version](manifest.toml)
+**DEV · Governance and project registry · Awaiting approval** · [CommonWorks registry](manifest.toml)
+
+## Getting started
+
+Start with the [registry](manifest.toml) for project IDs, priorities and audited repository revisions. Snapshot commits stay fixed until the next audit.
+
+## Verification
+
+With Python 3.11 or later, run the following from the repository root to parse the registry and list its project IDs.
+
+```sh
+python3 -c 'import tomllib; print(*sorted(tomllib.load(open("manifest.toml", "rb"))["projects"]))'
+```
+
+Keep changes on `dev`. Merging into `main` requires explicit approval.
 
 CommonWorks brings independent research, education, engineering and commercial development together in the public interest. Its aim is to make methods understandable and reusable while earning income from practical implementation.
 
