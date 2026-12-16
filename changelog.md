@@ -1,5 +1,11 @@
 # Change history
 
+## 0.1.0-dev.2 · 16 December 2026
+
+Recorded six GitHub repositories at their audited commits. The CommonWorks entry points to the revision immediately before this update. Licence detection covers the default branch. File counts and implementation descriptions cover dev. No project test suites were run for this inventory.
+
+The mytho.software generator imports the nlhe.poker changelog. ROSE remains a proposed input for anthro.software.
+
 ## 0.1.0-dev.1 · 16 December 2026
 
 Created the first local CommonWorks documentation baseline in DEV. Registered the recorded portfolio, separated the HFIL alternative and preserved the ColdStack source in the [rulebook](rulebook.md). This version applies only to the documentation.

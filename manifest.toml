@@ -1,8 +1,10 @@
-version = "0.1.0-dev.1"
+version = "0.1.0-dev.2"
 state = "DEV"
 as_of = 2026-12-16
 approval = "pending"
 # MAIN denotes recorded portfolio membership only. Unknown branch or priority = unspecified.
+# Snapshot before this revision. GitHub licence detection uses the default branch.
+# NOASSERTION means no licence detected. dev_files counts tracked blobs.
 # Empty dependencies mean none verified. Proposed links are separate.
 
 [projects."commonworks"]
@@ -10,7 +12,12 @@ name = "CommonWorks"
 area = "organisation"
 priority = "unspecified"
 branches = []
-evidence = "documented scope"
+repository = "jonesydotexe/commonworks"
+main_commit = "261cb704cac912db5070fc5df83ce19e383dea89"
+dev_commit = "f7b7d6ab76a8d7243798914787a82a09ee4f9ea1"
+dev_files = 8
+github_license = "CC0-1.0"
+evidence = "Governance documents and project registry"
 dependencies = []
 
 [projects."cels"]
@@ -18,7 +25,12 @@ name = "CELS"
 area = "education"
 priority = "unspecified"
 branches = ["MAIN"]
-evidence = "documented scope"
+repository = "jonesydotexe/cels"
+main_commit = "143dec6eb5c12c1201f96420e4af35a7f2b1a007"
+dev_commit = "5d039881282dc7d7aa99e556008c2083c1aa92dc"
+dev_files = 31
+github_license = "Unlicense"
+evidence = "Curriculum data, Python activities, validation and tests"
 dependencies = []
 
 [projects."rose"]
@@ -26,7 +38,12 @@ name = "ROSE"
 area = "general"
 priority = "high"
 branches = ["MAIN"]
-evidence = "candidate data"
+repository = "jonesydotexe/rose"
+main_commit = "0d6f8b0a5486c1a25c3ea46ede69fcc26df3d1cd"
+dev_commit = "0d6f8b0a5486c1a25c3ea46ede69fcc26df3d1cd"
+dev_files = 1
+github_license = "GPL-3.0"
+evidence = "Licence only. Candidate vocabulary outside this repository"
 dependencies = []
 portfolio = "cels"
 
@@ -89,7 +106,12 @@ name = "anthro.software"
 area = "infrastructure"
 priority = "high"
 branches = ["MAIN"]
-evidence = "repository confirmed"
+repository = "jonesydotexe/anthrosoftware"
+main_commit = "c11a08eaea123b75ad46b00ff69ae660d282d2a9"
+dev_commit = "c11a08eaea123b75ad46b00ff69ae660d282d2a9"
+dev_files = 15
+github_license = "NOASSERTION"
+evidence = "Browser taxonomy viewer with CI validation"
 dependencies = []
 portfolio = "cels"
 proposed_inputs = ["rose"]
@@ -99,8 +121,14 @@ name = "mytho.software"
 area = "design"
 priority = "unspecified"
 branches = []
-evidence = "documented scope"
-dependencies = []
+repository = "jonesydotexe/mythosoftware"
+main_commit = "6c7e9f4dfa713c0be6f87cc53bac10bcfe5290d1"
+dev_commit = "6c7e9f4dfa713c0be6f87cc53bac10bcfe5290d1"
+dev_files = 21
+github_license = "NOASSERTION"
+evidence = "Static portfolio with generation and validation scripts"
+dependencies = ["nlhe.poker"]
+changelog_import = { phase = "generation", script = "scripts/generate-portfolio.mjs", ref = "main", path = "changelog.json" }
 
 [projects."hfil"]
 name = "Human Functioning and Independent Living"
@@ -118,7 +146,12 @@ name = "nlhe.poker"
 area = "commercial"
 priority = "unspecified"
 branches = []
-evidence = "prototype reported"
+repository = "jonesydotexe/nlhe-poker"
+main_commit = "3b0eca70a05221bb926af47ec6f718c9ff74b381"
+dev_commit = "3b0eca70a05221bb926af47ec6f718c9ff74b381"
+dev_files = 84
+github_license = "NOASSERTION"
+evidence = "Poker prototype with engine, frontend, build script and tests"
 dependencies = []
 
 [projects."prompt-engineering"]
