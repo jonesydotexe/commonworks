@@ -1,0 +1,20 @@
+# Change history
+
+## 0.1.0-dev.1 · 16 December 2026
+
+Created the first local CommonWorks documentation baseline in DEV. Registered the recorded portfolio, separated the HFIL alternative and preserved the ColdStack source in the [rulebook](rulebook.md). This version applies only to the documentation.
+
+## Earlier evidence
+
+| Date | Record | Evidence limit |
+| --- | --- | --- |
+| Undated | ColdStack published a Rulebook labelled v0.2 and a prompt course labelled v0.1 in its site source. | Independent document versions. Publication dates unknown. |
+| 10 December 2026 | The anthro.software discussion specified 25 independent applications in a 5 × 5 matrix. | Design requirement. No claim that 25 applications shipped. |
+| 15 December 2026 | The commercial discussion described nlhe.poker as a working prototype. | User assessment. No MVP certification. |
+| 16 December 2026 | The operations record distinguished the restored CELS portfolio from the preserved HFIL fork. | Governance history. No external Git operation inferred. |
+
+## Verification procedure
+
+Parse the manifest with Python tomllib. Check all registry links against project keys and compare priority assignments with the operations record. Resolve relative Markdown links from this directory. Extract the HTML block and compute its Git blob ID over UTF-8 bytes including the final newline. Compare with the recorded source ID. Review [decisions](decisions.md) for authority before changing any status.
+
+See [source notes](readme.md) for gaps. Earlier release numbers without a verified project association are excluded.

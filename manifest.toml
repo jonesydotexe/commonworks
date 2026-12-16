@@ -1,0 +1,138 @@
+version = "0.1.0-dev.1"
+state = "DEV"
+as_of = 2026-12-16
+approval = "pending"
+# MAIN denotes recorded portfolio membership only. Unknown branch or priority = unspecified.
+# Empty dependencies mean none verified. Proposed links are separate.
+
+[projects."commonworks"]
+name = "CommonWorks"
+area = "organisation"
+priority = "unspecified"
+branches = []
+evidence = "documented scope"
+dependencies = []
+
+[projects."cels"]
+name = "CELS"
+area = "education"
+priority = "unspecified"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+
+[projects."rose"]
+name = "ROSE"
+area = "general"
+priority = "high"
+branches = ["MAIN"]
+evidence = "candidate data"
+dependencies = []
+portfolio = "cels"
+
+[projects."domestic-energy-laboratory"]
+name = "Domestic Energy Laboratory"
+area = "home"
+priority = "high"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."navigation-conditioning"]
+name = "Navigation and conditioning"
+area = "defence"
+priority = "medium"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."anatomy-physiology"]
+name = "Anatomy and physiology"
+area = "medics"
+priority = "low"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."social-care-mapping"]
+name = "Social-care mapping"
+area = "care"
+priority = "low"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."errorbook"]
+name = "Digital 错题本"
+area = "education"
+priority = "high"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."household-food-management"]
+name = "Household food management"
+area = "food"
+priority = "medium"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."anthro.software"]
+name = "anthro.software"
+area = "infrastructure"
+priority = "high"
+branches = ["MAIN"]
+evidence = "repository confirmed"
+dependencies = []
+portfolio = "cels"
+proposed_inputs = ["rose"]
+
+[projects."mytho.software"]
+name = "mytho.software"
+area = "design"
+priority = "unspecified"
+branches = []
+evidence = "documented scope"
+dependencies = []
+
+[projects."hfil"]
+name = "Human Functioning and Independent Living"
+area = "research"
+priority = "unspecified"
+branches = ["FORK", "STAR"]
+evidence = "dormant proposal"
+dependencies = []
+fork_of = "cels"
+starred = true
+active = false
+
+[projects."nlhe.poker"]
+name = "nlhe.poker"
+area = "commercial"
+priority = "unspecified"
+branches = []
+evidence = "prototype reported"
+dependencies = []
+
+[projects."prompt-engineering"]
+name = "AI Prompt Engineering"
+area = "legacy"
+priority = "unspecified"
+branches = []
+evidence = "course document"
+dependencies = []
+
+[projects."universal-whitepaper"]
+name = "From Bureaucracy to Clarity"
+area = "legacy"
+priority = "unspecified"
+branches = []
+evidence = "strategy paper"
+dependencies = []
