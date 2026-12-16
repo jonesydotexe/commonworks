@@ -4,6 +4,11 @@ DEV proposals · 16 December 2026 · Unpublished
 
 Start with [procedure writing](sop.md). A buyer can check the result against an existing process without granting system access. Then trial [Linux support](linux.md) and [lesson design](lesson.md). The lesson offer is a smaller experiment than the workshop in the [business model](../../business-model.md).
 
+## Seller materials
+
+- [Profile, skills and positioning](profile.md)
+- [Buyer message templates](messages.md)
+
 ## Standard package samples
 
 - [Shared inbox handover procedure and checklist](samples/sop.md)
