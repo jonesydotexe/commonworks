@@ -6,6 +6,8 @@
 
 Start with the [registry](manifest.toml) for project IDs, priorities and audited repository revisions. Snapshot commits stay fixed until the next audit.
 
+See the [proposed business model](business-model.md) for funding options and a pilot test.
+
 ## Verification
 
 With Python 3.11 or later, run the following from the repository root to parse the registry and list its project IDs.

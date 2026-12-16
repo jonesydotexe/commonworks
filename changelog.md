@@ -1,5 +1,9 @@
 # Change history
 
+## 0.1.0-dev.3 · 16 December 2026
+
+Added the [business model](business-model.md) for review under D08. No change to adopted governance or project priorities.
+
 ## 0.1.0-dev.2 · 16 December 2026
 
 Recorded six GitHub repositories at their audited commits. The CommonWorks entry points to the revision immediately before this update. Licence detection covers the default branch. File counts and implementation descriptions cover dev. No project test suites were run for this inventory.

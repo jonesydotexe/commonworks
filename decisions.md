@@ -30,4 +30,8 @@ The repository spelling anthrosoftware differs from the project label anthro.sof
 
 This initialisation remains DEV. A future approval should identify the exact revision, scope and exceptions. No prior project approval automatically covers this package.
 
+## D08 · Proposed
+
+Review the [business model](business-model.md) as a way to fund open work through paid implementation. DEV documentation only. Ownership, voting rules, legal form, reserve floor, pilot economics and surplus shares require review. Adoption requires explicit approval.
+
 [Return to overview](readme.md)
