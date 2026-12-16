@@ -40,4 +40,8 @@ The [legal structure comparison](legal-structure.md) recommends investigating a 
 
 Review the [governance constitution](constitution.md) to test worker and community control under the D08 guarantee CIC option. Separate group consent would prevent one constituency from changing the mission alone. Formation thresholds may delay adoption. No legal structure or appointment is approved.
 
+## D10 · Proposed
+
+Test the [economic constitution](economic-constitution.md) against two quarters of operating data. It limits pay dispersion and protects essential cash before discretionary spending. The figures remain unvalidated. D08 and D09 remain proposals.
+
 [Return to overview](readme.md)

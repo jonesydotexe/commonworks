@@ -10,6 +10,8 @@ Serve learners, educators and people who use or maintain public-interest technol
 
 Under this option, pay for work under documented agreements. No founder dividend applies. Hold the proposed founder share in reserve pending a separate budget decision. The [D08 figures](business-model.md) remain illustrative.
 
+The [economic constitution](economic-constitution.md) tests this option with pay, reserve and investment rules.
+
 ## 2. Formation and membership
 
 Until representative governance is established, the founder may coordinate research, maintain prototypes and propose budgets. Record decisions as founder decisions. No sole authority under this draft to dispose of shared assets, set personal pay or claim community approval.

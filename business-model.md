@@ -27,6 +27,8 @@ These are candidates. HFIL stays dormant. Check rights before publishing any ass
 
 ## How surplus would be used
 
+See [D10](economic-constitution.md) for a separate guarantee CIC scenario. The original proposal follows.
+
 First cover operating costs, fair pay including founder labour, tax and committed obligations. Check available cash and agree a minimum reserve before allocating anything. Pause discretionary distributions if the reserve would be breached. A deficit triggers a cost and pricing review.
 
 | Purpose | Trial share | Example per £1,000 available |
