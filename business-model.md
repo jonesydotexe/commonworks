@@ -4,6 +4,8 @@
 
 CommonWorks would publish reusable knowledge and tools, charge for implementation and use part of the surplus to fund work with public value. The working title “Market Socialism with Cooperative Characteristics” describes the inspiration. It makes no claim about current ownership or cooperative status.
 
+See the [Scottish legal structure comparison](legal-structure.md) for the implications of each option.
+
 ## Who decides
 
 A mission-controlled parent would steward project names, infrastructure and rights it holds. Product teams would choose prices, customers and delivery methods within agreed budgets. Start with separate project accounts. Consider subsidiaries only when a specific operational need justifies their cost.

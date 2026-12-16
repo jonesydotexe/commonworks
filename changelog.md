@@ -1,5 +1,9 @@
 # Change history
 
+## 0.1.0-dev.4 · 16 December 2026
+
+Compared [legal structures](legal-structure.md) for D08 and tested the proposed payouts against each. No structure selected.
+
 ## 0.1.0-dev.3 · 16 December 2026
 
 Added the [business model](business-model.md) for review under D08. No change to adopted governance or project priorities.

@@ -34,4 +34,6 @@ This initialisation remains DEV. A future approval should identify the exact rev
 
 Review the [business model](business-model.md) as a way to fund open work through paid implementation. DEV documentation only. Ownership, voting rules, legal form, reserve floor, pilot economics and surplus shares require review. Adoption requires explicit approval.
 
+The [legal structure comparison](legal-structure.md) recommends investigating a guarantee CIC if mission protection takes priority. The founder distribution remains unresolved.
+
 [Return to overview](readme.md)
