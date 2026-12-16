@@ -1,5 +1,9 @@
 # Change history
 
+## 0.1.0-dev.5 · 16 December 2026
+
+Added [D09](constitution.md) for review, covering representation, succession, reserved votes and conflicts. No governance change adopted.
+
 ## 0.1.0-dev.4 · 16 December 2026
 
 Compared [legal structures](legal-structure.md) for D08 and tested the proposed payouts against each. No structure selected.

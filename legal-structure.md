@@ -4,6 +4,8 @@
 
 CommonWorks wants to keep knowledge open, pay people for implementation and give workers a voice. The proposed [business model](business-model.md) leaves one question unresolved. Who should have the final say if a profitable opportunity conflicts with public access?
 
+See the [draft constitution](constitution.md) for a worked guarantee CIC option.
+
 ## Recommendation
 
 If preserving the public mission takes priority over private dividends, investigate a **community interest company (CIC) limited by guarantee** first. Write worker voting rights into the articles and replace the proposed 5% founder distribution with a reserve allocation. Pay for actual work separately. This would change D08 and requires approval.

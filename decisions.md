@@ -36,4 +36,8 @@ Review the [business model](business-model.md) as a way to fund open work throug
 
 The [legal structure comparison](legal-structure.md) recommends investigating a guarantee CIC if mission protection takes priority. The founder distribution remains unresolved.
 
+## D09 · Proposed
+
+Review the [governance constitution](constitution.md) to test worker and community control under the D08 guarantee CIC option. Separate group consent would prevent one constituency from changing the mission alone. Formation thresholds may delay adoption. No legal structure or appointment is approved.
+
 [Return to overview](readme.md)
