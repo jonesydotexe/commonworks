@@ -44,3 +44,12 @@ Created the first local CommonWorks documentation baseline in DEV. Registered th
 Parse the manifest with Python tomllib. Check all registry links against project keys and compare priority assignments with the operations record. Resolve relative Markdown links from this directory. Extract the HTML block and compute its Git blob ID over UTF-8 bytes including the final newline. Compare with the recorded source ID. Review [decisions](decisions.md) for authority before changing any status.
 
 See [source notes](readme.md) for gaps. Earlier release numbers without a verified project association are excluded.
+
+## 0.1.0-dev.8 — 17 December 2026
+
+Register ICM as a STAR reference and add private context routing on DEV.
+Refresh verified audit snapshot fields, without changing project priorities,
+required dependencies or HFIL status. Seven project routes validated, six
+registry fixtures passed. AnthroSoftware DEV pilot:
+a5a1bafee87f3ef56652ddc22e1911e8441bba64. Its published tree matches the tested local
+tree; no MAIN adoption or legal/commercial decision is approved.

@@ -30,6 +30,10 @@ HFIL explores independent living as a separate research direction. Its pilot rem
 
 Start with the [rulebook](rulebook.md) for authority and the [glossary](glossary.md) for terminology. Look up identifiers, priorities and relationships in the [manifest](manifest.toml). Follow the [roadmap](roadmap.md) for proposed work. Record approvals in [decisions](decisions.md) and dated outcomes in the [changelog](changelog.md).
 
+## Experimental context discovery
+
+See the [DEV context catalog](context/context.md) and strategic reference entry in the manifest.
+
 ## Evidence and provenance
 
 The workspace began empty. Current CommonWorks instructions govern this draft. The 16 December 2026 operations discussion supplies the restored CELS table through retrieved conversation summaries. The HFIL fork instruction takes precedence over the earlier inverted table. Conversation retrieval was selective. No complete transcript archive was available.

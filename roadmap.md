@@ -29,3 +29,9 @@ Keep `hfil` dormant. Its proposed six-month pilot at 16 hours per week has no la
 ## 4. Review the foundation
 
 Repeat the checks in the [changelog](changelog.md), resolve or explicitly defer open decisions and present a revision for approval. No automatic merge follows a passing test.
+
+## Separate ICM experiment (DEV)
+
+Use the [context catalog](context/context.md) and AnthroSoftware's DEV
+context roadmap for the scoped module-audit prototype. Preserve ordinary
+project priorities. Review walk and benchmark evidence before MAIN approval.

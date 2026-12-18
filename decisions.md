@@ -44,4 +44,13 @@ Review the [governance constitution](constitution.md) to test worker and communi
 
 Test the [economic constitution](economic-constitution.md) against two quarters of operating data. It limits pay dispersion and protects essential cash before discretionary spending. The figures remain unvalidated. D08 and D09 remain proposals.
 
+## D11 · Strategic reference / DEV experiment
+
+Preserve ICM as STAR, not adopted governance. Evaluate a bounded filesystem
+context experiment in AnthroSoftware DEV using existing components; keep the
+25-application matrix, existing project identities and HFIL status unchanged.
+See [reference registry](manifest.toml) and [ecosystem audit](context/audit.md).
+No automatic MAIN merge, runtime dependency, research activation or licence
+change is approved. Adoption requires review of exact tested revisions.
+
 [Return to overview](readme.md)
