@@ -1,0 +1,182 @@
+version = "0.1.0-dev.8"
+state = "DEV"
+as_of = 2026-12-17
+approval = "pending"
+# MAIN denotes recorded portfolio membership only. Unknown branch or priority = unspecified.
+# Snapshot before this revision. GitHub licence detection uses the default branch.
+# NOASSERTION means no licence detected. dev_files counts tracked blobs.
+# Empty dependencies mean none verified. Proposed links are separate.
+
+[projects."commonworks"]
+name = "CommonWorks"
+area = "organisation"
+priority = "unspecified"
+branches = []
+repository = "jonesydotexe/commonworks"
+main_commit = "261cb704cac912db5070fc5df83ce19e383dea89"
+dev_commit = "03fe50e2b627663e24cfe351b7c3fafdd1d51624"
+dev_files = 12
+github_license = "CC0-1.0"
+evidence = "Governance documents and project registry"
+dependencies = []
+
+[projects."cels"]
+name = "CELS"
+area = "education"
+priority = "unspecified"
+branches = ["MAIN"]
+repository = "jonesydotexe/cels"
+main_commit = "143dec6eb5c12c1201f96420e4af35a7f2b1a007"
+dev_commit = "5d1548a48522439d65845000378def2410238a08"
+dev_files = 31
+github_license = "Unlicense"
+evidence = "Curriculum data, Python activities, validation and tests"
+dependencies = []
+
+[projects."rose"]
+name = "ROSE"
+area = "general"
+priority = "high"
+branches = ["MAIN"]
+repository = "jonesydotexe/rose"
+main_commit = "0d6f8b0a5486c1a25c3ea46ede69fcc26df3d1cd"
+dev_commit = "c125f2f33ec4519ba4d4087386fdec1241313321"
+dev_files = 2
+github_license = "GPL-3.0"
+evidence = "Licence and DEV README. No vocabulary or executable engine."
+dependencies = []
+portfolio = "cels"
+
+[projects."domestic-energy-laboratory"]
+name = "Domestic Energy Laboratory"
+area = "home"
+priority = "high"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."navigation-conditioning"]
+name = "Navigation and conditioning"
+area = "defence"
+priority = "medium"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."anatomy-physiology"]
+name = "Anatomy and physiology"
+area = "medics"
+priority = "low"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."social-care-mapping"]
+name = "Social-care mapping"
+area = "care"
+priority = "low"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."errorbook"]
+name = "Digital 错题本"
+area = "education"
+priority = "high"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."household-food-management"]
+name = "Household food management"
+area = "food"
+priority = "medium"
+branches = ["MAIN"]
+evidence = "documented scope"
+dependencies = []
+portfolio = "cels"
+
+[projects."anthro.software"]
+name = "anthro.software"
+area = "infrastructure"
+priority = "high"
+branches = ["MAIN"]
+repository = "jonesydotexe/anthrosoftware"
+main_commit = "d6b2e70e21642076b62174a9d8738d49ac0e4018"
+dev_commit = "a5a1bafee87f3ef56652ddc22e1911e8441bba64"
+dev_files = 186
+github_license = "NOASSERTION"
+evidence = "25 CLI prototypes, optional Mytho and verified bounded context pilot on DEV"
+dependencies = []
+portfolio = "cels"
+proposed_inputs = ["rose"]
+
+[projects."mytho.software"]
+name = "mytho.software"
+area = "design"
+priority = "unspecified"
+branches = []
+component_of = "anthro.software"
+path = "mytho/"
+source_repository = "jonesydotexe/mythosoftware"
+source_commit = "ad646190b948c0ea04d8f4891adcab87a97ee91d"
+evidence = "DEV import with reusable CSS and a portfolio using local snapshots"
+dependencies = []
+optional_inputs = ["nlhe.poker"]
+changelog_import = { phase = "manual", script = "mytho/site/scripts/generate-portfolio.mjs", input = "local JSON file" }
+
+[projects."hfil"]
+name = "Human Functioning and Independent Living"
+area = "research"
+priority = "unspecified"
+branches = ["FORK", "STAR"]
+evidence = "dormant proposal"
+dependencies = []
+fork_of = "cels"
+starred = true
+active = false
+
+[projects."nlhe.poker"]
+name = "nlhe.poker"
+area = "commercial"
+priority = "unspecified"
+branches = []
+repository = "jonesydotexe/nlhe-poker"
+main_commit = "b7489f7982399fe8084ba1763aa9c9a741ab3e"
+dev_commit = "86e046010ba65a20ba0bbeea63bbfd27d695751d"
+dev_files = 84
+github_license = "NOASSERTION"
+evidence = "Poker prototype with engine, frontend, build script and tests"
+dependencies = []
+
+[projects."prompt-engineering"]
+name = "AI Prompt Engineering"
+area = "legacy"
+priority = "unspecified"
+branches = []
+evidence = "course document"
+dependencies = []
+
+[projects."universal-whitepaper"]
+name = "From Bureaucracy to Clarity"
+area = "legacy"
+priority = "unspecified"
+branches = []
+evidence = "strategy paper"
+dependencies = []
+
+[references."icm"]
+name = "Interpretable Context Methodology"
+classification = "STAR"
+status = "reference-only"
+experiment_branch = "DEV"
+repository = "RinDig/icm-architect"
+commit = "8bc2f5610d3843b3ffa31a142effe6b6337fef3c"
+license = "MIT"
+paper = "https://arxiv.org/abs/2603.16021v2"
+audit = "context/audit.md"

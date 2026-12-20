@@ -1,0 +1,29 @@
+version = 1
+
+[routes."commonworks"]
+project = "commonworks"
+paths = ["AGENTS.md", "rulebook.md", "manifest.toml", "decisions.md", "roadmap.md"]
+
+[routes."anthro.software"]
+project = "anthro.software"
+paths = ["AGENTS.md", "context/context.md", "README.md", "core/taxonomy.json", "docs/architecture.md", "docs/cli.md"]
+
+[routes."mytho.software"]
+project = "anthro.software"
+paths = ["mytho/readme.md", "mytho/design/style.css"]
+
+[routes."cels"]
+project = "cels"
+paths = ["manifest.toml", "core/method.md", "projects/projects.tsv"]
+
+[routes."rose"]
+project = "rose"
+paths = ["readme.md", "LICENSE"]
+
+[routes."hfil"]
+project = "cels"
+paths = ["research/hfil.toml"]
+
+[routes."nlhe.poker"]
+project = "nlhe.poker"
+paths = ["README.md", "governance/principles.md", "governance/recovery.md"]
