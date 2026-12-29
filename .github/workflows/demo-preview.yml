@@ -260,7 +260,7 @@ jobs:
           test "$GITHUB_SHA" = "$APPROVED_REVISION"
           test "$EXPECTED_DIGEST" = "$APPROVED_DIGEST"
           stage=$(mktemp -d)
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name hugo-pages-preview --dir "$stage"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$stage"
           test -f "$stage/artifact.tar" && test ! -L "$stage/artifact.tar"
           test "$(find "$stage" -mindepth 1 | wc -l)" -eq 1
           test "$(sha256sum "$stage/artifact.tar" | cut -d' ' -f1)" = "$APPROVED_DIGEST"
@@ -277,5 +277,5 @@ jobs:
             .cname == null and .html_url == "https://jonesydotexe.github.io/commonworks/"'
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with:
-          artifact_name: hugo-pages-preview
+          artifact_name: github-pages
 

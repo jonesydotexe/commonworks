@@ -84,11 +84,35 @@ def validate_public(data):
                 raise ValueError("Unexpected active or protocol-relative URL: " + name)
     return total
 
+def directory_names(data):
+    return {"."} | {"./" + str(parent) for name in data
+                    for parent in Path(name).parents if str(parent) != "."}
+
+
+def add_directories(tar, directories):
+    for name in sorted(directories):
+        entry = tarfile.TarInfo(name)
+        entry.type = tarfile.DIRTYPE
+        entry.mode = 0o755
+        tar.addfile(entry)
+
+
 def inspect(archive, data):
     seen = set()
+    directories = set()
+    expected_dirs = directory_names(data)
     with tarfile.open(archive, "r:") as tar:
         for item in tar:
-            name = item.name
+            raw = item.name
+            if item.isdir():
+                if (raw not in expected_dirs or raw in directories or item.size != 0
+                        or item.mode != 0o755 or item.uid != 0 or item.gid != 0 or item.mtime != 0):
+                    raise ValueError("Unexpected archive directory: " + raw)
+                directories.add(raw)
+                continue
+            if not raw.startswith("./"):
+                raise ValueError("Noncanonical archive path: " + raw)
+            name = raw[2:]
             if name not in PUBLIC or name in seen or not item.isfile():
                 raise ValueError("Unexpected archive member: " + name)
             if item.mode != 0o644 or item.uid != 0 or item.gid != 0 or item.mtime != 0:
@@ -96,13 +120,14 @@ def inspect(archive, data):
             if item.size != len(data[name]) or tar.extractfile(item).read() != data[name]:
                 raise ValueError("Archive bytes differ: " + name)
             seen.add(name)
-    if seen != PUBLIC:
+    if seen != PUBLIC or directories != expected_dirs:
         raise ValueError("Incomplete archive")
 
 def write_archive(target, data):
     with tarfile.open(target, "x", format=tarfile.USTAR_FORMAT) as tar:
+        add_directories(tar, directory_names(data))
         for name in sorted(data):
-            entry = tarfile.TarInfo(name)
+            entry = tarfile.TarInfo("./" + name)
             entry.size = len(data[name])
             entry.mode = 0o644
             tar.addfile(entry, io.BytesIO(data[name]))
@@ -111,12 +136,24 @@ def write_archive(target, data):
 def negative_tests(data):
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "bad.tar"
-        for case in ("extra", "missing", "duplicate", "changed", "symlink", "hardlink", "traversal", "metadata"):
+        for case in ("extra", "missing", "duplicate", "changed", "symlink", "hardlink", "traversal", "metadata", "missing-directory", "extra-directory", "directory-metadata", "duplicate-directory", "bare-path"):
             with tarfile.open(target, "w", format=tarfile.USTAR_FORMAT) as tar:
+                dirs = directory_names(data)
+                add_directories(tar, dirs - {"."} if case == "missing-directory" else
+                                    dirs - {"."} if case == "directory-metadata" else dirs)
+                if case == "extra-directory":
+                    add_directories(tar, {"./unexpected"})
+                if case == "duplicate-directory":
+                    add_directories(tar, {"."})
+                if case == "directory-metadata":
+                    entry = tarfile.TarInfo(".")
+                    entry.type = tarfile.DIRTYPE
+                    entry.mode = 0o777
+                    tar.addfile(entry)
                 for name, value in sorted(data.items()):
                     if case == "missing" and name == "index.html":
                         continue
-                    info = tarfile.TarInfo(name)
+                    info = tarfile.TarInfo(name if case == "bare-path" else "./" + name)
                     info.mode = 0o644
                     if case == "changed" and name == "index.html":
                         value = b"!" + value[1:]
@@ -129,13 +166,13 @@ def negative_tests(data):
                     info.size = len(value)
                     tar.addfile(info, io.BytesIO(value))
                 if case in ("extra", "duplicate", "traversal"):
-                    tar.addfile(tarfile.TarInfo({"extra":".env", "duplicate":"index.html", "traversal":"../private"}[case]))
+                    tar.addfile(tarfile.TarInfo({"extra":"./.env", "duplicate":"./index.html", "traversal":"./../private"}[case]))
             try:
                 inspect(target, data)
             except ValueError:
                 continue
             raise AssertionError("Accepted invalid archive: " + case)
-        print("Eight invalid archive cases rejected")
+        print("Thirteen invalid archive cases rejected")
 
 def run(public, output):
     if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT):
