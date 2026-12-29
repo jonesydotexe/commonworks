@@ -23,3 +23,7 @@ The explicit allowlist renders ten existing governance documents from canonical 
 ## WEB-004 · Project and application directory
 
 The immutable upstream taxonomy snapshot is a generated-input cache, not a second canonical authority. Its Git blob SHA is verified at build time; all 155 labels and 25 demo routes must match the audited snapshot of AnthroSoftware MAIN d827fb25241e0171ab723ca14320ff0f2a8bb5b7. Refresh only after upstream review. Eight applications have individual documentation; the other seventeen use the canonical command guide. Project docs are linked at verified repository revisions, not copied. Demo routes are verified against upstream routing, the Pages allowlist and successful upstream CI; live HTTP retrieval was unavailable and external demo functionality is not certified by this preview. HFIL remains dormant. The taxonomy reuse terms remain to be reviewed before release. No upstream changes or publication.
+
+## WEB-005 · Release rehearsal
+
+See [release plan](release-plan.md). The preview produces a review-only production-compatible archive with per-file digests. No production workflow is changed or enabled. The direct Hugo and Lynx package versions are pinned from prior hosted evidence, the exact public inventory and byte budgets are checked, and all generated static pages undergo bounded HTML semantics and CSP validation. Review licensing, external URLs and manual device/accessibility acceptance before any adoption.
