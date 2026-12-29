@@ -1,6 +1,10 @@
 """Build an isolated Hugo preview. No publishing or repository mutation."""
 import argparse
 import json
+import hashlib
+import re
+from urllib.parse import urlsplit, unquote
+import posixpath
 from pathlib import Path
 import shutil
 import subprocess
@@ -10,6 +14,19 @@ from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = {"index.html", "demo/index.html", "assets/site.css", "registry/index.html"}
+DOCUMENTS = (
+    ("overview", "readme.md"),
+    ("rulebook", "rulebook.md"),
+    ("glossary", "glossary.md"),
+    ("roadmap", "roadmap.md"),
+    ("decisions", "decisions.md"),
+    ("changelog", "changelog.md"),
+    ("business-model", "business-model.md"),
+    ("legal-structure", "legal-structure.md"),
+    ("constitution", "constitution.md"),
+    ("economic-constitution", "economic-constitution.md"),
+)
+PUBLIC |= {"docs/index.html", "research/index.html"} | {f"docs/{slug}/index.html" for slug, _ in DOCUMENTS}
 CURATED = (
     ("anthro.software", "A", "Modular software infrastructure and applications"),
     ("mytho.software", "M", "Interface and design systems"),
@@ -41,6 +58,53 @@ def registry():
     return dict(as_of=str(manifest["as_of"]), approval=manifest["approval"],
                 projects=projects, records=records)
 
+def stage_documents(site, data):
+    routes = {path: slug for slug, path in DOCUMENTS}
+    records = []
+    commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    source_root = "https://github.com/jonesydotexe/commonworks/blob/" + commit + "/"
+    for slug, source in DOCUMENTS:
+        path = ROOT / source
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Invalid document source: " + source)
+        raw = path.read_bytes()
+        title, sep, body = raw.decode("utf-8").partition("\n")
+        if not sep or not title.startswith("# "):
+            raise ValueError("Expected source title: " + source)
+        def link(match):
+            text, destination = match.groups()
+            u = urlsplit(destination)
+            if u.scheme or u.netloc or destination.startswith("#"):
+                return match.group(0)
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(source), u.path))
+            fragment = "#" + u.fragment if u.fragment else ""
+            if target in routes:
+                href = "../" + routes[target] + "/" + fragment
+            elif target == "manifest.toml":
+                href = "../../registry/" + fragment
+            elif target == "LICENSE":
+                href = source_root + "LICENSE" + fragment
+            elif target.startswith("context/"):
+                return text + " (context material excluded from this preview)"
+            else:
+                raise ValueError("Unreviewed relative document link: " + destination)
+            return "[" + text + "](" + href + ")"
+        lines = []
+        fenced = False
+        for line in body.splitlines(keepends=True):
+            if line.lstrip().startswith(chr(96)*3):
+                fenced = not fenced
+            elif not fenced:
+                line = re.sub(r"\[([^\]\n]+)\]\(([^)\n]+)\)", link, line)
+            lines.append(line)
+        metadata = dict(title=title[2:], layout="document", url=f"/docs/{slug}/",
+                        home="../../", css="../../assets/site.css", source=source,
+                        source_url=source_root + source, digest=hashlib.sha256(raw).hexdigest())
+        front = "\n".join(f"{key} = {json.dumps(value, ensure_ascii=False)}" for key, value in metadata.items())
+        (site / "content" / f"doc-{slug}.md").write_text("+++\n" + front + "\n+++\n" + "".join(lines), encoding="utf-8")
+        records.append(dict(slug=slug, title=title[2:], source=source))
+    (data / "documents.json").write_text(json.dumps({"records":records}), encoding="utf-8")
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -63,6 +127,29 @@ def verify(output):
         raise ValueError(f"Unexpected preview files: {files ^ PUBLIC}")
     if (output / "demo/index.html").read_bytes() != (ROOT / "demo/index.html").read_bytes():
         raise ValueError("Registry demo changed")
+    pages = {}
+    for name in PUBLIC:
+        if name.endswith(".html") and name != "demo/index.html":
+            parser = Page()
+            html = (output / name).read_text()
+            parser.feed(html)
+            if "default-src 'none'" not in html:
+                raise ValueError("Missing CSP: " + name)
+            pages[name] = parser
+    for name, parser in pages.items():
+        for href in parser.links:
+            parsed = urlsplit(href)
+            if parsed.scheme == "https":
+                continue
+            if parsed.scheme or parsed.netloc or parsed.path.startswith("/"):
+                raise ValueError("Unexpected link: " + href)
+            target = name if not parsed.path else posixpath.normpath(posixpath.join(posixpath.dirname(name), parsed.path))
+            if parsed.path.endswith("/"):
+                target = posixpath.normpath(posixpath.join(target, "index.html"))
+            if target not in PUBLIC:
+                raise ValueError(f"Broken route: {name}: {href} -> {target}")
+            if parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
+                raise ValueError(f"Broken anchor: {name}: {href}")
     html = (output / "index.html").read_text()
     parser = Page()
     parser.feed(html)
@@ -96,6 +183,7 @@ def build(output):
         data = site / "data"
         data.mkdir()
         (data / "home.json").write_text(json.dumps(registry()), encoding="utf-8")
+        stage_documents(site, data)
         demo = site / "static/demo"
         demo.mkdir()
         shutil.copyfile(ROOT / "demo/index.html", demo / "index.html")
@@ -111,4 +199,4 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="cw-hugo-repeat-") as tmp:
         if result != build(Path(tmp) / "public"):
             raise ValueError("Non-reproducible site output")
-    print("PASS: exact public allowlist, unchanged demo, internal links, HFIL and repeat build")
+    print("PASS: exact public allowlist, canonical documents, unchanged demo, internal links, HFIL and repeat build")
