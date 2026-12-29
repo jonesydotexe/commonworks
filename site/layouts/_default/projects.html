@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'self'; img-src data:;">
+<link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<link rel="stylesheet" href="{{ .Params.css }}">
+</head>
+<body><a class="skip" href="#document">Skip to content</a>
+<header class="top"><a class="logo" href="{{ .Params.home }}">anthroworks</a><nav aria-label="Main navigation"><a href="{{ .Params.home }}">Home</a><a href="{{ .Params.home }}registry/">Registry</a><a href="{{ .Params.home }}docs/">Documentation</a><a href="{{ .Params.home }}research/">Research</a><a href="{{ .Params.home }}projects/">Projects</a><a href="{{ .Params.home }}applications/">Applications</a></nav></header>
+<main id="document" class="document"><h1>{{ .Title }}</h1><div class="lead">{{ .Content }}</div><p><a href="../docs/">CommonWorks governance and documentation</a> · <a href="../registry/">Full 15-record project registry</a></p>
+<ul class="projects">{{ range site.Data.home.projects }}<li><div class="project"><span class="symbol" aria-hidden="true">{{ .symbol }}</span><div><strong>{{ .name }}</strong><p>{{ .description }}{{ if .dormant }} · Dormant research proposal{{ end }}</p>
+{{ if eq .id "anthro.software" }}<p><a href="../applications/">Application directory (5×5×5)</a> · <a href="{{ site.Data.anthro.architecture_url }}">Source architecture</a></p>
+{{ else if eq .id "hfil" }}<p><a href="../registry/#hfil">Recorded HFIL status</a> · <a href="../docs/decisions/">Decision register</a></p>
+{{ else }}{{ with index site.Data.anthro.project_docs .id }}<p><a href="{{ .url }}">Project documentation (pinned source)</a></p>{{ end }}{{ end }}</div></div></li>{{ end }}</ul></main><footer><a href="{{ .Params.home }}">Return home</a><span>CommonWorks · DEV candidate</span></footer></body></html>
