@@ -77,3 +77,7 @@ footer { border-top:1px solid var(--border); border-bottom:0; font:12px/1.6 ui-m
 .document code { overflow-wrap:anywhere }
 .document-list li { padding:var(--space-2) 0 }
 .document-list small { color:var(--muted); display:block }
+
+.document article .align-left { text-align:left }
+.document article .align-right { text-align:right }
+.document article .align-center { text-align:center }
