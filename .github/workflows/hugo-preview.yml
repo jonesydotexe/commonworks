@@ -52,7 +52,7 @@ jobs:
           grep -F 'reconsider' "$RUNNER_TEMP/apps.txt"
           grep -F 'understand' "$RUNNER_TEMP/apps.txt"
           lynx -dump -nolist -display_charset=UTF-8 "$RUNNER_TEMP/hugo-preview/commonworks/projects/index.html" > "$RUNNER_TEMP/projects.txt"
-          grep -F 'Dormant research proposal' "$RUNNER_TEMP/projects.txt"
+          python3 -c 'import pathlib,sys; text=" ".join(pathlib.Path(sys.argv[1]).read_text().split()); assert "Dormant research proposal" in text, text' "$RUNNER_TEMP/projects.txt"
       - name: Verify modern browser layouts
         run: |
           source "$RUNNER_TEMP/hugo-browser-env/bin/activate"
