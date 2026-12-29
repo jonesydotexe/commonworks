@@ -1,5 +1,7 @@
 """Cross-engine preview checks against the real repository-prefixed HTTP routes."""
 import argparse
+from time import perf_counter
+from statistics import median
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -25,7 +27,7 @@ COLORS = """() => {
   const luminance = c => parse(c).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4)
     .reduce((s,v,i)=>s+v*[0.2126,0.7152,0.0722][i],0);
   const bg = luminance(getComputedStyle(document.body).backgroundColor);
-  return [...document.querySelectorAll('main h1,main h2,main p,main dd,main dt,main .label,main .architecture span,main .architecture b,main #principles span,.top nav a')]
+  return [...document.querySelectorAll('main h1,main h2,main h3,main p,main dd,main dt,main li,main a,main th,main td,main code,main .label,main .architecture span,main .architecture b,main #principles span,.top nav a')]
     .filter(e=>e.getBoundingClientRect().width)
     .map(e=>{ const fg=luminance(getComputedStyle(e).color); return {text:e.textContent.trim().slice(0,60), ratio:(Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05)}; })
     .filter(e=>e.ratio<4.5);
@@ -44,6 +46,7 @@ def run(public_dir, evidence):
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(public_dir.parent)))
     Thread(target=server.serve_forever, daemon=True).start()
     root = f"http://127.0.0.1:{server.server_port}/commonworks/"
+    times = []
     try:
         with sync_playwright() as p:
             for engine in ENGINES:
@@ -59,7 +62,9 @@ def run(public_dir, evidence):
                             page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
                             page.on("requestfailed", lambda req: failed.append(req.url))
                             page.route("**/*", lambda route: route.continue_() if urlparse(route.request.url).netloc == urlparse(root).netloc else route.abort())
+                            started = perf_counter()
                             assert page.goto(root).ok
+                            times.append((perf_counter()-started)*1000)
                             assert page.get_by_role("heading", name="Knowledge for the common good.").is_visible()
                             assert page.locator("main .projects li").count() == 6
                             assert page.evaluate("getComputedStyle(document.body).backgroundColor") == ("rgb(245, 245, 245)" if mode == "light" else "rgb(16, 16, 16)")
@@ -120,6 +125,9 @@ def run(public_dir, evidence):
                 finally:
                     browser.close()
     finally:
+        if times:
+            ordered = sorted(times)
+            print(f"Local homepage navigation: {len(times)} samples, median {median(times):.1f} ms, p95 {ordered[max(0, (95*len(times)+99)//100-1)]:.1f} ms (hosted runner, not production)")
         server.shutdown()
         server.server_close()
 
