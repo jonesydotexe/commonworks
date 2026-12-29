@@ -155,7 +155,18 @@ def run(public_dir, evidence):
                     page.locator("header a").click()
                     assert page.url == root
                     assert page.get_by_role("heading", name="Knowledge for the common good.").is_visible()
-                    assert not errors, errors
+                    # Firefox requests an implicit browser-chrome favicon for the
+                    # unchanged legacy page. Its restrictive CSP intentionally denies it.
+                    # Preserve CSP and do not suppress any other console/page errors.
+                    expected_favicon = [e for e in errors if engine == "firefox"
+                                        and "Content-Security-Policy" in e
+                                        and "/favicon.ico" in e
+                                        and "resource:///modules/FaviconLoader.sys.mjs" in e
+                                        and "default-src 'none'" in e]
+                    unexpected = [e for e in errors if e not in expected_favicon]
+                    assert not unexpected, unexpected
+                    if expected_favicon:
+                        print("Expected Firefox browser-chrome favicon denial on unchanged legacy demo")
                     page.close()
                     print(f"PASS {engine}: Hugo home / legacy demo round trip")
                     # Independent no-CSS fallback: essential content remains exposed.

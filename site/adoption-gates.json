@@ -19,7 +19,7 @@
     },
     "external_links": {
       "status": "pending",
-      "evidence": "Source and representative live links verified; full external project/source and demo behaviour acceptance remains outstanding."
+      "evidence": "All 25 live demo fragments selected corresponding workspaces and showed Python ready on final HTTPS host (2026-12-29). Prior representative GitHub Pages redirect and separate Think/dashboard/Mytho routes passed. Full project/source links and application behaviour acceptance remain outstanding."
     },
     "rollback_fallback": {
       "status": "approved",
