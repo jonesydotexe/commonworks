@@ -81,3 +81,10 @@ footer { border-top:1px solid var(--border); border-bottom:0; font:12px/1.6 ui-m
 .document article .align-left { text-align:left }
 .document article .align-right { text-align:right }
 .document article .align-center { text-align:center }
+
+.domain-nav,.operations{display:flex; flex-wrap:wrap;gap:var(--space-2) var(--space-4);padding-left:var(--space-4)}
+.app-domain{margin-top:var(--space-5);border-top:2px solid var(--border);padding-top:var(--space-3)}
+.app-domain h2{border-left:4px solid var(--domain);padding-left:var(--space-2)}
+.domain-judge{--domain:#ef9999}.domain-imagine{--domain:#e1b68c}.domain-act{--domain:#a8ce91}.domain-know{--domain:#8da8e8}.domain-express{--domain:#c2afd6}
+.app-record{padding:var(--space-3) 0;border-bottom:1px solid var(--border)}
+.app-record h3{margin:0;font-size:20px}
