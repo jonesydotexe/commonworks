@@ -1,8 +1,8 @@
-name: WEB-001 Hugo preview
+name: WEB-002 Hugo and browser preview
 on:
   pull_request:
     branches: [dev]
-    paths: ['site/**', 'tools/hugo_preview.py', 'manifest.toml', 'demo/index.html', '.github/workflows/hugo-preview.yml']
+    paths: ['site/**', 'tools/hugo_preview.py', 'tools/hugo_browser.py', 'tools/browser.lock', 'manifest.toml', 'demo/index.html', '.github/workflows/hugo-preview.yml']
   push:
     branches: ['web-001/hugo-foundation']
 permissions:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -21,14 +21,20 @@ jobs:
           sudo apt-get install --no-install-recommends -y hugo lynx
           hugo version
           lynx -version
+      - name: Install locked browser tooling
+        run: |
+          /usr/bin/python3.12 -m venv "$RUNNER_TEMP/hugo-browser-env"
+          source "$RUNNER_TEMP/hugo-browser-env/bin/activate"
+          pip install --only-binary=:all: --require-hashes -r tools/browser.lock
+          playwright install --with-deps chromium firefox webkit
       - name: Build and verify candidate
-        run: python3 -I tools/hugo_preview.py "$RUNNER_TEMP/hugo-preview"
+        run: python3 -I tools/hugo_preview.py "$RUNNER_TEMP/hugo-preview/commonworks"
       - name: Verify text-only browsing with Lynx
         run: |
           set -eu
           export LC_ALL=C.UTF-8
-          lynx -dump -nolist -display_charset=UTF-8 "$RUNNER_TEMP/hugo-preview/index.html" > "$RUNNER_TEMP/home.txt"
-          lynx -dump -nolist -display_charset=UTF-8 "$RUNNER_TEMP/hugo-preview/registry/index.html" > "$RUNNER_TEMP/registry.txt"
+          lynx -dump -nolist -display_charset=UTF-8 "$RUNNER_TEMP/hugo-preview/commonworks/index.html" > "$RUNNER_TEMP/home.txt"
+          lynx -dump -nolist -display_charset=UTF-8 "$RUNNER_TEMP/hugo-preview/commonworks/registry/index.html" > "$RUNNER_TEMP/registry.txt"
           cat "$RUNNER_TEMP/home.txt"
           cat "$RUNNER_TEMP/registry.txt"
           grep -F 'Knowledge for the common good.' "$RUNNER_TEMP/home.txt"
@@ -37,9 +43,19 @@ jobs:
           grep -F 'Human Functioning and Independent Living' "$RUNNER_TEMP/registry.txt"
           grep -F 'Dormant research proposal' "$RUNNER_TEMP/registry.txt"
           grep -F 'Domestic Energy Laboratory' "$RUNNER_TEMP/registry.txt"
+      - name: Verify modern browser layouts
+        run: |
+          source "$RUNNER_TEMP/hugo-browser-env/bin/activate"
+          python tools/hugo_browser.py "$RUNNER_TEMP/hugo-preview/commonworks" "$RUNNER_TEMP/hugo-browser-evidence"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: hugo-preview
-          path: ${{ runner.temp }}/hugo-preview
+          path: ${{ runner.temp }}/hugo-preview/commonworks
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: hugo-browser-evidence
+          path: ${{ runner.temp }}/hugo-browser-evidence
           retention-days: 3
           if-no-files-found: error
