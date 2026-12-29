@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'self'; img-src data:;">
+<link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<link rel="stylesheet" href="{{ .Params.css }}">
+</head>
+<body><a class="skip" href="#document">Skip to content</a>
+<header class="top"><a class="logo" href="{{ .Params.home }}">anthroworks</a><nav aria-label="Main navigation"><a href="{{ .Params.home }}">Home</a><a href="{{ .Params.home }}registry/">Registry</a><a href="{{ .Params.home }}docs/">Documentation</a><a href="{{ .Params.home }}research/">Research</a></nav></header>
+<main id="document" class="document"><h1>{{ .Title }}</h1><p class="snapshot">Canonical source: <a href="{{ .Params.source_url }}">{{ .Params.source }}</a> · DEV preview. Original status and qualifications are retained.</p>
+<article>{{ .Content }}</article>
+<p class="snapshot">Source SHA-256: <code>{{ .Params.digest }}</code></p>
+<p><a href="../../docs/">All documentation</a></p></main><footer><a href="{{ .Params.home }}">Return home</a><span>CommonWorks · DEV candidate</span></footer></body></html>
