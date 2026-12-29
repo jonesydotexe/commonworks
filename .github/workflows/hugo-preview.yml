@@ -1,8 +1,8 @@
-name: WEB-004 Hugo application directory
+name: WEB-005 Hugo release rehearsal
 on:
   pull_request:
     branches: [dev]
-    paths: ['site/**', 'tools/hugo_preview.py', 'tools/hugo_browser.py', 'tools/browser.lock', 'manifest.toml', '**.md', 'demo/index.html', '.github/workflows/hugo-preview.yml']
+    paths: ['site/**', 'tools/hugo_preview.py', 'tools/hugo_browser.py', 'tools/hugo_release.py', 'tools/pages.py', 'tools/browser.lock', 'manifest.toml', '**.md', 'demo/index.html', '.github/workflows/hugo-preview.yml']
   push:
     branches: ['web-001/hugo-foundation']
 permissions:
@@ -18,7 +18,7 @@ jobs:
       - name: Install preview tools
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y hugo lynx
+          sudo apt-get install --no-install-recommends -y hugo=0.123.7-1ubuntu0.3 lynx=2.9.0rel.0-2build2
           hugo version
           lynx -version
       - name: Install locked browser tooling
@@ -57,6 +57,8 @@ jobs:
         run: |
           source "$RUNNER_TEMP/hugo-browser-env/bin/activate"
           python tools/hugo_browser.py "$RUNNER_TEMP/hugo-preview/commonworks" "$RUNNER_TEMP/hugo-browser-evidence"
+      - name: Rehearse production-compatible archive (no deploy)
+        run: python3 -I tools/hugo_release.py "$RUNNER_TEMP/hugo-preview/commonworks" "$RUNNER_TEMP/hugo-release-review"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: hugo-preview
@@ -67,5 +69,11 @@ jobs:
         with:
           name: hugo-browser-evidence
           path: ${{ runner.temp }}/hugo-browser-evidence
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: hugo-release-review
+          path: ${{ runner.temp }}/hugo-release-review
           retention-days: 3
           if-no-files-found: error
