@@ -10,24 +10,24 @@
       "evidence": "Repository owner Alex confirmed 2026-12-29 permission to redistribute the pinned AnthroSoftware taxonomy snapshot from d827fb25241e0171ab723ca14320ff0f2a8bb5b7 for the public AnthroWorks site only. No general upstream licence inferred."
     },
     "public_inventory": {
-      "status": "pending",
-      "evidence": "Owner review of exact 18 public files and AnthroWorks publishing label is outstanding."
+      "status": "approved",
+      "evidence": "Alex approved AnthroWorks publishing label and the exact 18-file inventory with private context excluded on 2026-12-29. Not a governance rename, integration approval or release authorisation."
     },
     "manual_accessibility_devices": {
       "status": "pending",
-      "evidence": "Physical devices and manual assistive-technology sign-off outstanding. Automated runs do not fulfil this gate."
+      "evidence": "No actual physical-device or manual assistive-technology acceptance results supplied. Hosted browser, keyboard and Lynx tests passed but are not manual sign-off. Follow site/web-008.md and record actual devices, OS, browsers, assistive technology, results and issues."
     },
     "external_links": {
-      "status": "pending",
-      "evidence": "All 25 live demo fragments selected corresponding workspaces and showed Python ready on final HTTPS host (2026-12-29). Prior representative GitHub Pages redirect and separate Think/dashboard/Mytho routes passed. Full project/source links and application behaviour acceptance remain outstanding."
+      "status": "approved",
+      "evidence": "Alex accepted bounded website-level routing acceptance 2026-12-29, not certification of upstream application operations. 25/25 live demo fragments selected matching workspace and Python ready; 34/34 linked GitHub source files resolved using authenticated connector; all seven linked repositories public; two ColdStack pages rendered, seven other public references resolved; old FCA Handbook section URL corrected to official RFCCBS 3.2 with dated official PDF fallback retrieved via web. Current Handbook site requires JS. External sites are not under this site's Lynx control."
     },
     "rollback_fallback": {
       "status": "approved",
-      "evidence": "Owner approved preparing the two-route legacy MAIN fallback 2026-12-29. Original run 50580427777 artifact unavailable; reconstructed public bytes verified against deployed per-file logs. See site/web-007.md. Not approval to publish fallback."
+      "evidence": "Owner approved preparing the two-route legacy MAIN fallback 2026-12-29. Original run 50580427777 artifact unavailable; reconstructed public bytes verified against deployed per-file logs. See site/web-007.md. Not approval to publish fallback. Alex additionally accepted documented two-route rollback impact on 2026-12-29; Hugo-only routes temporarily disappear. Not authority to execute rollback."
     },
     "environment_protection": {
-      "status": "pending",
-      "evidence": "Owner must verify production environment deployment protection and approve separate migration; no settings changes authorised."
+      "status": "approved",
+      "evidence": "Read-only GitHub github-pages environment inspection on 2026-12-29: selected branches/tags, main only (1 branch, 0 tags), required reviewers and wait timer off, administrator bypass allowed. Alex accepted existing policy for proposal on 2026-12-29. Protected MAIN and exact SHA/digest/explicit publish policy still required; reverify before release. No settings change, merge or publish approval."
     }
   }
 }

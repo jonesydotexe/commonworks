@@ -41,5 +41,5 @@ In the £1,000 illustration, the founder line is £50 and the employee line is �
 ## Official sources
 
 - [CIC Regulator guidance](https://www.gov.uk/government/publications/community-interest-companies-how-to-form-a-cic/community-interest-companies-guidance-chapters) covers the community test, asset lock, annual report, company types and dividend cap.
-- [FCA registration conditions](https://www.handbook.fca.org.uk/handbook/RFCCBS/3/2.pdf) and [co-operative principles](https://www.fca.org.uk/publication/finalised-guidance/fg15-12.pdf) explain membership, democratic control and participation.
+- [FCA registration conditions (RFCCBS 3.2)](https://handbook.fca.org.uk/handbook/rfccbs3/rfccbs3s2?timeline=true) ([August 2024 Handbook PDF, §3.2](https://www.handbook.fca.org.uk/handbook/RFCCBS.pdf#page=21)) and [co-operative principles](https://www.fca.org.uk/publication/finalised-guidance/fg15-12.pdf) explain membership, democratic control and participation.
 - [GOV.UK company types](https://www.gov.uk/limited-company-formation/limited-company-types) and [Insolvency Service dividend guidance](https://www.gov.uk/guidance/director-information-hub-dividends) cover ownership and payments.
