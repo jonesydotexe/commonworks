@@ -1,0 +1,8 @@
+baseURL = "https://jonesydotexe.github.io/commonworks/"
+languageCode = "en-gb"
+title = "AnthroWorks"
+disableKinds = ["taxonomy", "term", "section", "RSS", "sitemap", "404"]
+[outputs]
+home = ["HTML"]
+[markup.goldmark.renderer]
+unsafe = false
