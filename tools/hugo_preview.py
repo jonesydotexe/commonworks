@@ -26,7 +26,7 @@ DOCUMENTS = (
     ("constitution", "constitution.md"),
     ("economic-constitution", "economic-constitution.md"),
 )
-PUBLIC |= {"docs/index.html", "research/index.html"} | {f"docs/{slug}/index.html" for slug, _ in DOCUMENTS}
+PUBLIC |= {"docs/index.html", "research/index.html", "projects/index.html", "applications/index.html"} | {f"docs/{slug}/index.html" for slug, _ in DOCUMENTS}
 CURATED = (
     ("anthro.software", "A", "Modular software infrastructure and applications"),
     ("mytho.software", "M", "Interface and design systems"),
@@ -43,7 +43,7 @@ def registry():
     for key, symbol, description in CURATED:
         row = manifest["projects"][key]
         repo = row.get("repository") or row.get("source_repository")
-        projects.append(dict(name=row["name"], symbol=symbol,
+        projects.append(dict(id=key, name=row["name"], symbol=symbol,
                              description=description,
                              dormant=row.get("active") is False,
                              url="https://github.com/" + repo if repo else ""))
@@ -57,6 +57,45 @@ def registry():
                             url="https://github.com/" + repo if repo else ""))
     return dict(as_of=str(manifest["as_of"]), approval=manifest["approval"],
                 projects=projects, records=records)
+
+def application_data():
+    raw = (ROOT / "site/sources/anthro-taxonomy.json").read_bytes()
+    evidence = json.loads((ROOT / "site/sources/anthro-lock.json").read_text())
+    blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+    if blob != evidence["blob"]:
+        raise ValueError("Taxonomy snapshot does not match audited Git blob")
+    taxonomy = json.loads(raw)
+    domains = taxonomy["domains"]
+    if taxonomy["categories_version"] != 1 or len(domains) != 5:
+        raise ValueError("Unexpected taxonomy schema or domain count")
+    labels = []
+    names = set()
+    origin = "https://github.com/" + evidence["repository"] + "/blob/" + evidence["commit"] + "/"
+    for domain in domains:
+        labels.append(domain["name"])
+        if len(domain["categories"]) != 5:
+            raise ValueError("Unexpected application count")
+        for app in domain["categories"]:
+            names.add(app["name"])
+            labels.extend([app["name"], *app["operations"]])
+            if len(app["operations"]) != 5:
+                raise ValueError("Unexpected operation count")
+            app["doc"] = origin + evidence["application_docs"].get(app["name"], "docs/commands.md")
+            app["demo"] = evidence["demo_base"] + "#" + app["name"]
+    if len(labels) != 155 or len(set(labels)) != 155 or any(not re.fullmatch("[a-z][a-z0-9_]*", x) for x in labels):
+        raise ValueError("Canonical taxonomy labels are not globally unique")
+    if any(not set(app["dependencies"]) <= names for d in domains for app in d["categories"]):
+        raise ValueError("Unknown taxonomy dependency")
+    project_docs = {}
+    for key, row in evidence["project_docs"].items():
+        project_docs[{"mythosoftware":"mytho.software", "nlhe-poker":"nlhe.poker"}.get(key,key)] = dict(
+            url="https://github.com/jonesydotexe/" + row["repo"] + "/blob/" + row["commit"] + "/" + row["path"])
+    for extra in evidence["extras"]:
+        extra["source_url"] = origin + extra["path"]
+    return dict(**evidence, domains=domains, status=taxonomy["status"], application_count=len(names),
+                operation_count=len(labels)-5-len(names), source_url=origin+evidence["source"],
+                architecture_url=origin+"docs/architecture.md", commands_url=origin+"docs/commands.md",
+                projected_docs=project_docs) | {"project_docs":project_docs}
 
 def stage_documents(site, data):
     routes = {path: slug for slug, path in DOCUMENTS}
@@ -110,8 +149,14 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = []
+        self.apps = []
+        self.operations = []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if "data-app" in attrs:
+            self.apps.append(attrs["data-app"])
+        if "data-operation" in attrs:
+            self.operations.append(attrs["data-operation"])
         if "id" in attrs:
             if attrs["id"] in self.ids:
                 raise ValueError("Duplicate ID")
@@ -152,6 +197,13 @@ def verify(output):
                 raise ValueError(f"Broken route: {name}: {href} -> {target}")
             if parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
                 raise ValueError(f"Broken anchor: {name}: {href}")
+    canonical = application_data()
+    parsed_apps = pages["applications/index.html"]
+    apps = [a for d in canonical["domains"] for a in d["categories"]]
+    if parsed_apps.apps != [a["name"] for a in apps] or parsed_apps.operations != [op for a in apps for op in a["operations"]]:
+        raise ValueError("Rendered taxonomy differs from audited source")
+    if not all(a["demo"] in parsed_apps.links and a["doc"] in parsed_apps.links for a in apps):
+        raise ValueError("Missing source-verified app entry point")
     html = (output / "index.html").read_text()
     parser = Page()
     parser.feed(html)
@@ -186,6 +238,7 @@ def build(output):
         data.mkdir()
         (data / "home.json").write_text(json.dumps(registry()), encoding="utf-8")
         stage_documents(site, data)
+        (data / "anthro.json").write_text(json.dumps(application_data()), encoding="utf-8")
         demo = site / "static/demo"
         demo.mkdir()
         shutil.copyfile(ROOT / "demo/index.html", demo / "index.html")
