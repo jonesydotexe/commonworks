@@ -14,7 +14,7 @@
 <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#architecture">Architecture</a><a href="#principles">Principles</a><a href="https://github.com/jonesydotexe/commonworks">Source ↗</a></nav></header>
 <div class="body">
 <aside class="sidebar"><nav aria-label="Workspace navigation"><p class="label">CommonWorks</p>
-<a href="#overview">Overview</a><a href="./demo/">Project registry</a><a href="#architecture">Architecture</a><a href="#principles">Governance</a>
+<a href="#overview">Overview</a><a href="./registry/">Project registry</a><a href="#architecture">Architecture</a><a href="#principles">Governance</a>
 <p class="label workspace">Workspaces</p>
 {{ range site.Data.home.projects }}{{ with .url }}<a href="{{ . }}">{{ end }}{{ if .url }}{{ .name }} ↗</a>{{ end }}{{ end }}
 </nav></aside>
@@ -22,7 +22,8 @@
 <p class="label">Independent research &amp; development</p><h1>{{ .Title }}</h1>
 <div class="lead">{{ .Content }}</div>
 <section id="principles" aria-label="Principles"><span>Open by default</span><span>Evidence-led</span><span>Minimal by design</span></section>
-<section id="projects"><div class="section-heading"><h2>Projects</h2><a href="./demo/" class="label">Registry →</a></div>
+<section id="projects"><div class="section-heading"><h2>Projects</h2><a href="./registry/" class="label">Registry →</a></div>
+<p><a href="./registry/">Read full registry</a> · <a href="./demo/">Interactive demo (requires JavaScript)</a></p>
 <p class="snapshot">Registry snapshot: {{ site.Data.home.as_of }} · Approval {{ site.Data.home.approval }}.</p>
 <ul class="projects">
 {{ range site.Data.home.projects }}
