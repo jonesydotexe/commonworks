@@ -79,9 +79,22 @@ def run(public_dir, evidence):
                                 page.screenshot(path=evidence / f"registry-{mode}-{width}.png")
                             page.get_by_role("link", name="Return home").click()
                             assert page.url == root
+                            page.get_by_role("link", name="Documentation", exact=True).first.click()
+                            assert page.url == root + "docs/"
+                            assert page.locator(".document-list li").count() == 10
+                            check_layout(page)
+                            links = page.locator(".document-list a").evaluate_all("links => links.map(a=>a.href)")
+                            for href in links:
+                                assert page.goto(href).ok
+                                assert page.locator("main h1").is_visible()
+                                assert page.locator("article").is_visible()
+                                check_layout(page)
+                            assert page.goto(root+"research/").ok
+                            assert page.get_by_role("heading",name="Research and publications").is_visible()
+                            check_layout(page)
                             assert not errors and not failed, (errors,failed)
                             context.close()
-                            print(f"PASS {engine} {mode} {width}: home/registry, keyboard, focus, contrast, layout, disabled JS")
+                            print(f"PASS {engine} {mode} {width}: home/registry/docs/research, keyboard, focus, contrast, layout, disabled JS")
                     # Independent no-CSS fallback: essential content remains exposed.
                     page = browser.new_page(java_script_enabled=False)
                     page.route("**/assets/site.css", lambda route: route.abort())
