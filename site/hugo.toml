@@ -6,3 +6,6 @@ disableKinds = ["taxonomy", "term", "section", "RSS", "sitemap", "404"]
 home = ["HTML"]
 [markup.goldmark.renderer]
 unsafe = false
+
+[markup.highlight]
+codeFences = false
