@@ -1,8 +1,18 @@
 name: WEB-005 Hugo release rehearsal
 on:
+  workflow_call:
+    inputs:
+      prepare_pages:
+        type: boolean
+        default: false
+    outputs:
+      revision:
+        value: ${{ jobs.preview.outputs.revision }}
+      archive_sha256:
+        value: ${{ jobs.preview.outputs.archive_sha256 }}
   pull_request:
     branches: [dev]
-    paths: ['site/**', 'tools/hugo_preview.py', 'tools/hugo_browser.py', 'tools/hugo_release.py', 'tools/pages.py', 'tools/browser.lock', 'manifest.toml', '**.md', 'demo/index.html', '.github/workflows/hugo-preview.yml']
+    paths: ['site/**', 'tools/hugo_preview.py', 'tools/hugo_browser.py', 'tools/hugo_release.py', 'tools/hugo_adoption.py', 'tools/hugo_rollback.py', '.github/workflows/demo-preview.yml', 'tools/pages.py', 'tools/browser.lock', 'manifest.toml', '**.md', 'demo/index.html', '.github/workflows/hugo-preview.yml']
   push:
     branches: ['web-001/hugo-foundation']
 permissions:
@@ -11,10 +21,14 @@ jobs:
   preview:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      revision: ${{ steps.release.outputs.revision }}
+      archive_sha256: ${{ steps.release.outputs.archive_sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Install preview tools
         run: |
           sudo apt-get update
@@ -58,7 +72,31 @@ jobs:
           source "$RUNNER_TEMP/hugo-browser-env/bin/activate"
           python tools/hugo_browser.py "$RUNNER_TEMP/hugo-preview/commonworks" "$RUNNER_TEMP/hugo-browser-evidence"
       - name: Rehearse production-compatible archive (no deploy)
-        run: python3 -I tools/hugo_release.py "$RUNNER_TEMP/hugo-preview/commonworks" "$RUNNER_TEMP/hugo-release-review"
+        id: release
+        run: |
+          python3 -I tools/hugo_release.py "$RUNNER_TEMP/hugo-preview/commonworks" "$RUNNER_TEMP/hugo-release-review"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "hugo-release-review"
+          review = json.loads((root / "review.json").read_text())
+          digest = hashlib.sha256((root / "artifact.tar").read_bytes()).hexdigest()
+          assert review["release_authorised"] is False
+          assert review["revision"] == os.environ["GITHUB_SHA"]
+          assert re.fullmatch(r"[0-9a-f]{64}", digest) and review["archive_sha256"] == digest
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("revision=" + review["revision"], file=out)
+              print("archive_sha256=" + digest, file=out)
+          PY
+      - name: Reconstruct verified legacy fallback without deployment
+        run: python3 -I tools/hugo_rollback.py "$RUNNER_TEMP/legacy-reconstruction.tar"
+      - name: Stage exact validated Hugo tar for protected MAIN only
+        if: ${{ inputs.prepare_pages == true && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: hugo-pages-preview
+          path: ${{ runner.temp }}/hugo-release-review/artifact.tar
+          retention-days: 3
+          if-no-files-found: error
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: hugo-preview

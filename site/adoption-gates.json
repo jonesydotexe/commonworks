@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "gates": {
+    "mytho_reuse": {
+      "status": "approved",
+      "evidence": "Repository owner Alex confirmed 2026-12-29 permission to redistribute the pinned local Mytho token adapter from ad646190b948c0ea04d8f4891adcab87a97ee91d for the public AnthroWorks site only. No general upstream licence inferred."
+    },
+    "taxonomy_reuse": {
+      "status": "approved",
+      "evidence": "Repository owner Alex confirmed 2026-12-29 permission to redistribute the pinned AnthroSoftware taxonomy snapshot from d827fb25241e0171ab723ca14320ff0f2a8bb5b7 for the public AnthroWorks site only. No general upstream licence inferred."
+    },
+    "public_inventory": {
+      "status": "pending",
+      "evidence": "Owner review of exact 18 public files and AnthroWorks publishing label is outstanding."
+    },
+    "manual_accessibility_devices": {
+      "status": "pending",
+      "evidence": "Physical devices and manual assistive-technology sign-off outstanding. Automated runs do not fulfil this gate."
+    },
+    "external_links": {
+      "status": "pending",
+      "evidence": "Source and representative live links verified; full external project/source and demo behaviour acceptance remains outstanding."
+    },
+    "rollback_fallback": {
+      "status": "approved",
+      "evidence": "Owner approved preparing the two-route legacy MAIN fallback 2026-12-29. Original run 50580427777 artifact unavailable; reconstructed public bytes verified against deployed per-file logs. See site/web-007.md. Not approval to publish fallback."
+    },
+    "environment_protection": {
+      "status": "pending",
+      "evidence": "Owner must verify production environment deployment protection and approve separate migration; no settings changes authorised."
+    }
+  }
+}

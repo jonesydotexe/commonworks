@@ -111,6 +111,53 @@ def run(public_dir, evidence):
                             assert not errors and not failed, (errors,failed)
                             context.close()
                             print(f"PASS {engine} {mode} {width}: home/registry/docs/research, keyboard, focus, contrast, layout, disabled JS")
+                    # Keyboard traversal on every static route, plus the actual
+                    # Hugo-to-legacy demo round trip (not the old home fixture).
+                    page = browser.new_page(viewport={"width":390, "height":900},
+                                            java_script_enabled=False, color_scheme="light")
+                    for index in sorted(public_dir.rglob("index.html")):
+                        if index.relative_to(public_dir).as_posix() == "demo/index.html":
+                            continue
+                        relative = index.parent.relative_to(public_dir).as_posix()
+                        url = root if relative == "." else root + relative + "/"
+                        assert page.goto(url).ok
+                        assert page.locator("a[href]").count() >= 2
+                        assert page.locator("a[href]").evaluate_all(
+                            "links => links.every(a => a.tabIndex >= 0)"), url
+                        for _ in range(2):
+                            page.keyboard.press("Tab")
+                            assert page.evaluate("""() => {
+                              const a = document.activeElement;
+                              const r = a.getBoundingClientRect();
+                              return a.tagName === 'A' && a.textContent.trim() &&
+                                r.width > 0 && r.height > 0 &&
+                                r.right > 0 && r.left < innerWidth &&
+                                getComputedStyle(a).outlineStyle !== 'none';
+                            }"""), url
+                        page.keyboard.press("Shift+Tab")
+                        assert page.evaluate("document.activeElement.tagName === 'A'"), url
+                    page.close()
+                    print(f"PASS {engine}: keyboard focus all static routes")
+                    page = browser.new_page(viewport={"width":390, "height":900}, has_touch=True)
+                    errors = []
+                    page.on("pageerror", lambda error: errors.append(str(error)))
+                    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+                    assert page.goto(root).ok
+                    page.get_by_role("link", name="Interactive demo (requires JavaScript)", exact=True).click()
+                    assert page.url == root + "demo/"
+                    assert page.locator("details").count() == 15
+                    page.locator("#query").fill("hfil")
+                    assert page.locator("details").count() == 1
+                    page.locator("summary").click()
+                    assert "dormant proposal" in page.locator("details").inner_text()
+                    page.locator("#clear").click()
+                    assert page.locator("details").count() == 15
+                    page.locator("header a").click()
+                    assert page.url == root
+                    assert page.get_by_role("heading", name="Knowledge for the common good.").is_visible()
+                    assert not errors, errors
+                    page.close()
+                    print(f"PASS {engine}: Hugo home / legacy demo round trip")
                     # Independent no-CSS fallback: essential content remains exposed.
                     page = browser.new_page(java_script_enabled=False)
                     page.route("**/assets/site.css", lambda route: route.abort())

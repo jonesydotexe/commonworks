@@ -19,3 +19,7 @@ REL-001 remains operationally unchanged: demo-preview.yml checks protected main,
 5. If any check fails or a digest changes, stop. Restore the last known good public inventory through reviewed DEV to MAIN, then repeat the dry run and obtain separate release permission. Do not bypass branch protections.
 
 This proposal makes no production workflow, repository settings, deployment or governance change.
+
+## WEB-007 superseding preparation
+
+See [protected migration preparation](web-007.md) and [adoption gates](adoption-gates.json). The protected workflow migration is now proposed on the draft DEV branch only; the historical WEB-005 description above remains the basis of the design. The existing workflow on MAIN remains unchanged.
