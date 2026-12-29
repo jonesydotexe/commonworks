@@ -92,6 +92,17 @@ def run(public_dir, evidence):
                             assert page.goto(root+"research/").ok
                             assert page.get_by_role("heading",name="Research and publications").is_visible()
                             check_layout(page)
+                            assert page.goto(root+"projects/").ok
+                            assert page.locator("main .projects li").count() == 6
+                            check_layout(page)
+                            page.get_by_role("link",name="Application directory (5×5×5)").click()
+                            assert page.url == root+"applications/"
+                            assert page.locator(".app-domain").count() == 5
+                            assert page.locator("[data-app]").count() == 25
+                            assert page.locator("[data-operation]").count() == 125
+                            check_layout(page)
+                            if engine == "chromium" and width in (390,1440):
+                                page.screenshot(path=evidence / f"applications-{mode}-{width}.png")
                             assert not errors and not failed, (errors,failed)
                             context.close()
                             print(f"PASS {engine} {mode} {width}: home/registry/docs/research, keyboard, focus, contrast, layout, disabled JS")
@@ -102,6 +113,8 @@ def run(public_dir, evidence):
                     page.get_by_role("link", name="Read full registry", exact=True).click()
                     assert page.locator("#registry section").count() == 15
                     assert page.get_by_role("heading",name="Human Functioning and Independent Living").is_visible()
+                    assert page.goto(root+"applications/").ok
+                    assert page.locator("[data-operation]").count() == 125
                     page.close()
                     print(f"PASS {engine}: stylesheet unavailable")
                 finally:
