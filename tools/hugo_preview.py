@@ -9,7 +9,7 @@ import tomllib
 from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = {"index.html", "demo/index.html", "assets/site.css"}
+PUBLIC = {"index.html", "demo/index.html", "assets/site.css", "registry/index.html"}
 CURATED = (
     ("anthro.software", "A", "Modular software infrastructure and applications"),
     ("mytho.software", "M", "Interface and design systems"),
@@ -30,7 +30,16 @@ def registry():
                              description=description,
                              dormant=row.get("active") is False,
                              url="https://github.com/" + repo if repo else ""))
-    return dict(as_of=str(manifest["as_of"]), approval=manifest["approval"], projects=projects)
+    records = []
+    for key, row in sorted(manifest["projects"].items()):
+        repo = row.get("repository") or row.get("source_repository")
+        records.append(dict(id=key, name=row["name"], area=row["area"],
+                            priority=row["priority"], evidence=row["evidence"],
+                            branches=row["branches"],
+                            dormant=row.get("active") is False,
+                            url="https://github.com/" + repo if repo else ""))
+    return dict(as_of=str(manifest["as_of"]), approval=manifest["approval"],
+                projects=projects, records=records)
 
 class Page(HTMLParser):
     def __init__(self):
@@ -62,12 +71,20 @@ def verify(output):
             raise ValueError(f"Broken anchor: {href}")
         if not href.startswith(("#", "https://github.com/", "./")):
             raise ValueError(f"Unexpected link: {href}")
-    if "./demo/" not in parser.links or 'href="./assets/site.css"' not in html:
+    if "./demo/" not in parser.links or "./registry/" not in parser.links or 'href="./assets/site.css"' not in html:
         raise ValueError("Missing project-prefix-safe links")
     if "Dormant research proposal" not in html:
         raise ValueError("HFIL state missing")
     if "default-src 'none'" not in html:
         raise ValueError("Missing CSP")
+    registry_html = (output / "registry/index.html").read_text()
+    registry_parser = Page()
+    registry_parser.feed(registry_html)
+    for record in registry()["records"]:
+        if record["id"] not in registry_parser.ids:
+            raise ValueError("Missing registry record: " + record["id"])
+    if "../" not in registry_parser.links or "../demo/" not in registry_parser.links:
+        raise ValueError("Missing registry navigation")
     return {name: (output / name).read_bytes() for name in PUBLIC}
 
 def build(output):
