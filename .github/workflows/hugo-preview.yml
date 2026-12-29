@@ -1,0 +1,45 @@
+name: WEB-001 Hugo preview
+on:
+  pull_request:
+    branches: [dev]
+    paths: ['site/**', 'tools/hugo_preview.py', 'manifest.toml', 'demo/index.html', '.github/workflows/hugo-preview.yml']
+  push:
+    branches: ['web-001/hugo-foundation']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install preview tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y hugo lynx
+          hugo version
+          lynx -version
+      - name: Build and verify candidate
+        run: python3 -I tools/hugo_preview.py "$RUNNER_TEMP/hugo-preview"
+      - name: Verify text-only browsing with Lynx
+        run: |
+          set -eu
+          export LC_ALL=C.UTF-8
+          lynx -dump -nolist -display_charset=UTF-8 "$RUNNER_TEMP/hugo-preview/index.html" > "$RUNNER_TEMP/home.txt"
+          lynx -dump -nolist -display_charset=UTF-8 "$RUNNER_TEMP/hugo-preview/registry/index.html" > "$RUNNER_TEMP/registry.txt"
+          cat "$RUNNER_TEMP/home.txt"
+          cat "$RUNNER_TEMP/registry.txt"
+          grep -F 'Knowledge for the common good.' "$RUNNER_TEMP/home.txt"
+          grep -F 'Read full registry' "$RUNNER_TEMP/home.txt"
+          grep -F '15 records' "$RUNNER_TEMP/registry.txt"
+          grep -F 'Human Functioning and Independent Living' "$RUNNER_TEMP/registry.txt"
+          grep -F 'Dormant research proposal' "$RUNNER_TEMP/registry.txt"
+          grep -F 'Domestic Energy Laboratory' "$RUNNER_TEMP/registry.txt"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: hugo-preview
+          path: ${{ runner.temp }}/hugo-preview
+          retention-days: 3
+          if-no-files-found: error
