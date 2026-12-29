@@ -118,6 +118,8 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         if tag == "a":
             self.links.append(attrs.get("href", ""))
+        if "style" in attrs or tag == "style" or any(k.startswith("on") for k in attrs):
+            raise ValueError("Unexpected inline styling or handler")
         if tag == "script":
             raise ValueError("Unexpected script in home")
 
@@ -189,6 +191,14 @@ def build(output):
         shutil.copyfile(ROOT / "demo/index.html", demo / "index.html")
         subprocess.run(["hugo", "--source", str(site), "--destination", str(output),
                         "--environment", "production"], check=True)
+    # Goldmark emits inline table alignment. Translate only known generated
+    # alignment attributes into external CSS classes; preserve strict CSP.
+    for slug, _ in DOCUMENTS:
+        page = output / "docs" / slug / "index.html"
+        html = page.read_text()
+        html = re.sub(r'(<(?:th|td)) style="text-align:\s*(left|right|center);?"',
+                      lambda m: m[1] + ' class="align-' + m[2] + '"', html)
+        page.write_text(html, encoding="utf-8")
     return verify(output)
 
 if __name__ == "__main__":
