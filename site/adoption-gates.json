@@ -19,7 +19,7 @@
     },
     "external_links": {
       "status": "approved",
-      "evidence": "Alex accepted bounded website-level routing acceptance 2026-12-29, not certification of upstream application operations. 25/25 live demo fragments selected matching workspace and Python ready; 34/34 linked GitHub source files resolved using authenticated connector; all seven linked repositories public; two ColdStack pages rendered, seven other public references resolved; old FCA Handbook section URL corrected to official RFCCBS 3.2 with dated official PDF fallback retrieved via web. Current Handbook site requires JS. External sites are not under this site's Lynx control."
+      "evidence": "Alex accepted bounded website-level routing acceptance 2026-12-29, not certification of upstream application operations. 25/25 live demo fragments selected matching workspace and Python ready; 34/34 linked GitHub source files resolved using authenticated connector; all seven linked repositories public; two ColdStack pages rendered, seven other public references resolved. Obsolete FCA reference corrected to live official RFCCBS 3.2, verified in browser, with accessible historical November 2015 guidance PDF containing summary of requirements, retrieved via web. Current Handbook site requires JS. External sites are not under this site's Lynx control."
     },
     "rollback_fallback": {
       "status": "approved",
