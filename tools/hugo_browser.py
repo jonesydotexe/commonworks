@@ -69,7 +69,7 @@ def run(public_dir, evidence):
                             page.keyboard.press("Tab")
                             assert page.evaluate("document.activeElement.textContent").strip() == "Skip to content"
                             page.keyboard.press("Enter")
-                            assert page.url.endswith("#overview")
+                            page.wait_for_url(root + "#overview", timeout=5000)
                             page.get_by_role("link", name="Read full registry", exact=True).click()
                             assert page.url == root + "registry/"
                             assert page.locator("#registry section").count() == 15
@@ -96,7 +96,7 @@ def run(public_dir, evidence):
                             assert page.locator("main .projects li").count() == 6
                             check_layout(page)
                             page.get_by_role("link",name="Application directory (5×5×5)").click()
-                            assert page.url == root+"applications/"
+                            page.wait_for_url(root+"applications/", timeout=5000)
                             assert page.locator(".app-domain").count() == 5
                             assert page.locator("[data-app]").count() == 25
                             assert page.locator("[data-operation]").count() == 125
