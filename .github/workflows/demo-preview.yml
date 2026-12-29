@@ -9,6 +9,16 @@ on:
         type: boolean
         default: false
         required: true
+      expected_revision:
+        description: Exact reviewed MAIN SHA (required for publish=true)
+        type: string
+        required: false
+        default: ''
+      expected_archive_sha256:
+        description: Exact SHA-256 from the separately reviewed MAIN dry run
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -104,11 +114,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check public files against Git and inspect the final tar
+      - name: Check legacy two-route archive against Git (regression only)
         run: python3 -I tools/pages.py "$RUNNER_TEMP/artifact.tar"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: github-pages
+          name: demo-pages-preview
           path: ${{ runner.temp }}/artifact.tar
           retention-days: 3
           if-no-files-found: error
@@ -183,52 +193,52 @@ jobs:
               raise SystemExit("Release preflight blocked")
           PY
 
+  hugo:
+    needs: [release-preflight]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hugo-preview.yml
+    with:
+      prepare_pages: ${{ github.event_name == 'workflow_dispatch' && needs.release-preflight.outputs.eligible == 'true' }}
+
   release-decision:
-    needs: [browser, release-preflight]
+    needs: [browser, release-preflight, hugo]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 3
-    permissions: {}
+    permissions:
+      contents: read
     outputs:
       allow: ${{ steps.decide.outputs.allow }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - name: Test rejection cases and decide on this run
         id: decide
         env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          PROTECTED: ${{ github.ref_protected }}
+          SHA: ${{ github.sha }}
           BROWSER: ${{ needs.browser.result }}
           PREFLIGHT: ${{ needs.release-preflight.result }}
+          HUGO: ${{ needs.hugo.result }}
           ELIGIBLE: ${{ needs.release-preflight.outputs.eligible }}
           PUBLISH: ${{ inputs.publish }}
-        run: |
-          python3 - <<'PY'
-          import os
-          def allow(browser, preflight, eligible, publish):
-              return (browser, preflight, eligible, publish) == ("success", "success", "true", "true")
-          assert allow("success", "success", "true", "true")
-          for bad in ("failure", "skipped", "cancelled", ""):
-              assert not allow(bad, "success", "true", "true")
-              assert not allow("success", bad, "true", "true")
-          for bad in ("false", ""):
-              assert not allow("success", "success", bad, "true")
-              assert not allow("success", "success", "true", bad)
-          env = os.environ
-          ok = allow(env["BROWSER"], env["PREFLIGHT"], env["ELIGIBLE"], env["PUBLISH"])
-          print("12 negative decision tests passed. Publish:", ok)
-          if env["GITHUB_EVENT_NAME"] != "workflow_dispatch" and ok:
-              raise SystemExit("Unexpected publication decision")
-          with open(env["GITHUB_OUTPUT"], "a") as out:
-              print("allow=" + str(ok).lower(), file=out)
-          if env["BROWSER"] != "success" or env["PREFLIGHT"] != "success":
-              raise SystemExit("Validation failed")
-          PY
+          REVISION: ${{ needs.hugo.outputs.revision }}
+          ARCHIVE: ${{ needs.hugo.outputs.archive_sha256 }}
+          EXPECTED_REVISION: ${{ inputs.expected_revision }}
+          EXPECTED_ARCHIVE: ${{ inputs.expected_archive_sha256 }}
+        run: python3 -I tools/hugo_adoption.py
 
   deploy:
-    needs: [browser, release-preflight, release-decision, package]
+    needs: [browser, release-preflight, hugo, release-decision, package]
     if: >-
       success() && needs.package.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.publish == true &&
       github.ref == 'refs/heads/main' && github.ref_protected &&
       needs.browser.result == 'success' && needs.release-preflight.result == 'success' &&
-      needs.release-decision.outputs.allow == 'true'
+      needs.hugo.result == 'success' && needs.release-decision.outputs.allow == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: github-pages
@@ -237,7 +247,23 @@ jobs:
       contents: read
       pages: write
       id-token: write
+      actions: read
     steps:
+      - name: Download and recheck this run's exact Hugo tar before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_DIGEST: ${{ needs.hugo.outputs.archive_sha256 }}
+          APPROVED_DIGEST: ${{ inputs.expected_archive_sha256 }}
+          APPROVED_REVISION: ${{ inputs.expected_revision }}
+        run: |
+          set -eu
+          test "$GITHUB_SHA" = "$APPROVED_REVISION"
+          test "$EXPECTED_DIGEST" = "$APPROVED_DIGEST"
+          stage=$(mktemp -d)
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name github-pages --dir "$stage"
+          test -f "$stage/artifact.tar" && test ! -L "$stage/artifact.tar"
+          test "$(find "$stage" -mindepth 1 | wc -l)" -eq 1
+          test "$(sha256sum "$stage/artifact.tar" | cut -d' ' -f1)" = "$APPROVED_DIGEST"
       - name: Recheck protected main and Pages immediately before publication
         env:
           GH_TOKEN: ${{ github.token }}

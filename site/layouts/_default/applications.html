@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'self'; img-src data:;">
+<link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ .Title }} · {{ .Site.Title }}</title>
+<link rel="stylesheet" href="{{ .Params.css }}">
+</head>
+<body><a class="skip" href="#document">Skip to content</a>
+<header class="top"><a class="logo" href="{{ .Params.home }}">anthroworks</a><nav aria-label="Main navigation"><a href="{{ .Params.home }}">Home</a><a href="{{ .Params.home }}registry/">Registry</a><a href="{{ .Params.home }}docs/">Documentation</a><a href="{{ .Params.home }}research/">Research</a><a href="{{ .Params.home }}projects/">Projects</a><a href="{{ .Params.home }}applications/">Applications</a></nav></header>
+<main id="document" class="document"><h1>{{ .Title }}</h1><div class="lead">{{ .Content }}</div>
+<p><a href="{{ site.Data.anthro.source_url }}">Canonical taxonomy</a> · <a href="{{ site.Data.anthro.architecture_url }}">Architecture documentation</a> · <a href="{{ site.Data.anthro.commands_url }}">Command guide</a></p>
+<p class="snapshot">Pinned upstream revision <code>{{ site.Data.anthro.commit }}</code> · {{ site.Data.anthro.status }} · {{ site.Data.anthro.application_count }} applications, {{ site.Data.anthro.operation_count }} operations. Prototype labels do not imply current releases.</p>
+<p><a href="{{ site.Data.anthro.upstream_demo_validation }}">Upstream demo acceptance</a> · {{ site.Data.anthro.availability }} Demos require JavaScript; this directory does not.</p>
+<nav aria-label="Application domains"><ul class="domain-nav">{{ range site.Data.anthro.domains }}<li><a href="#domain-{{ .name }}">{{ .name }} / {{ .product }}</a></li>{{ end }}</ul></nav>
+{{ range site.Data.anthro.domains }}
+<section id="domain-{{ .name }}" class="app-domain domain-{{ .name }}"><h2>{{ .name }} · {{ .product }}</h2>
+{{ range .categories }}<article id="app-{{ .name }}" class="app-record" data-app="{{ .name }}">
+<h3>{{ .name }}</h3><p>{{ .purpose }}</p>
+<p class="snapshot">Implementation: {{ .implementation }} · Inputs: {{ delimit .inputs ", " }} · Outputs: {{ delimit .outputs ", " }}</p>
+<p>Declared dependencies: {{ if .dependencies }}{{ delimit .dependencies ", " }}{{ else }}None{{ end }}</p>
+<ul class="operations">{{ range .operations }}<li data-operation="{{ . }}">{{ . }}</li>{{ end }}</ul>
+<p><a href="{{ .doc }}">Documentation for {{ .name }}</a> · <a href="{{ .demo }}">Demo for {{ .name }} (source-verified, JS)</a></p>
+</article>{{ end }}</section>{{ end }}
+<section><h2>Additional demos</h2><ul>{{ range site.Data.anthro.extras }}<li><a href="{{ .url }}">{{ .name }} (JS)</a> · <a href="{{ .source_url }}">Verified entry point source</a></li>{{ end }}</ul></section></main><footer><a href="{{ .Params.home }}">Return home</a><span>CommonWorks · DEV candidate</span></footer></body></html>
