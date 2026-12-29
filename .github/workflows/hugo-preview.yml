@@ -1,8 +1,8 @@
-name: WEB-002 Hugo and browser preview
+name: WEB-003 Hugo documentation preview
 on:
   pull_request:
     branches: [dev]
-    paths: ['site/**', 'tools/hugo_preview.py', 'tools/hugo_browser.py', 'tools/browser.lock', 'manifest.toml', 'demo/index.html', '.github/workflows/hugo-preview.yml']
+    paths: ['site/**', 'tools/hugo_preview.py', 'tools/hugo_browser.py', 'tools/browser.lock', 'manifest.toml', '**.md', 'demo/index.html', '.github/workflows/hugo-preview.yml']
   push:
     branches: ['web-001/hugo-foundation']
 permissions:
@@ -43,6 +43,10 @@ jobs:
           grep -F 'Human Functioning and Independent Living' "$RUNNER_TEMP/registry.txt"
           grep -F 'Dormant research proposal' "$RUNNER_TEMP/registry.txt"
           grep -F 'Domestic Energy Laboratory' "$RUNNER_TEMP/registry.txt"
+          for file in "$RUNNER_TEMP"/hugo-preview/commonworks/docs/*/index.html "$RUNNER_TEMP"/hugo-preview/commonworks/docs/index.html "$RUNNER_TEMP"/hugo-preview/commonworks/research/index.html; do
+            lynx -dump -nolist -display_charset=UTF-8 "$file" > "$RUNNER_TEMP/document.txt"
+            test -s "$RUNNER_TEMP/document.txt"
+          done
       - name: Verify modern browser layouts
         run: |
           source "$RUNNER_TEMP/hugo-browser-env/bin/activate"
