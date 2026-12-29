@@ -14,8 +14,8 @@
       "evidence": "Alex approved AnthroWorks publishing label and the exact 18-file inventory with private context excluded on 2026-12-29. Not a governance rename, integration approval or release authorisation."
     },
     "manual_accessibility_devices": {
-      "status": "pending",
-      "evidence": "No actual physical-device or manual assistive-technology acceptance results supplied. Hosted browser, keyboard and Lynx tests passed but are not manual sign-off. Follow site/web-008.md and record actual devices, OS, browsers, assistive technology, results and issues."
+      "status": "approved",
+      "evidence": "Owner Alex attested on 2026-12-29 that manual acceptance of the WEB-008 candidate was done and all good, on his own computer and phone, and confirmed keyboard-only navigation and screen-reader testing. Owner-reported acceptance; no issues reported. Exact device models, OS/browser and screen-reader names/versions, orientations, individual route results and test logs were not supplied. Not independently witnessed, not WCAG certification, not authority to merge or publish. See site/web-009.md."
     },
     "external_links": {
       "status": "approved",
