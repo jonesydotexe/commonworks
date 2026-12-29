@@ -93,7 +93,7 @@ jobs:
         if: ${{ inputs.prepare_pages == true && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: hugo-pages-preview
+          name: github-pages
           path: ${{ runner.temp }}/hugo-release-review/artifact.tar
           retention-days: 3
           if-no-files-found: error
