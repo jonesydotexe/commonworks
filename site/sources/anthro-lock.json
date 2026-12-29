@@ -1,0 +1,70 @@
+{
+  "repository": "jonesydotexe/anthrosoftware",
+  "commit": "d827fb25241e0171ab723ca14320ff0f2a8bb5b7",
+  "source": "core/taxonomy.json",
+  "blob": "22b7c81180eeb57b7d121a39611f82474f2d6eff",
+  "demo_base": "https://jonesydotexe.github.io/anthrosoftware/demos/",
+  "demo_source": "demos/index.html",
+  "demo_router": "demos/app.js",
+  "pages_source": "scripts/pages.py",
+  "upstream_validation": "https://github.com/jonesydotexe/anthrosoftware/actions/runs/50998805055",
+  "upstream_demo_validation": "https://github.com/jonesydotexe/anthrosoftware/actions/runs/50998805012",
+  "availability": "Source-verified route; live HTTP availability not confirmed.",
+  "application_docs": {
+    "assess": "docs/assess.md",
+    "weigh": "docs/weigh.md",
+    "compare": "docs/compare.md",
+    "decide": "docs/decide.md",
+    "review": "docs/review.md",
+    "create": "docs/create.md",
+    "explore": "docs/explore.md",
+    "inhabit": "docs/inhabit.md"
+  },
+  "project_docs": {
+    "cels": {
+      "repo": "cels",
+      "commit": "5eea8fa945413505934f1e8543b5b4c7400fc0df",
+      "path": "readme.md",
+      "heading": "# CELS",
+      "blob": "19247c2304f86fc035efb558e9afb3eea5178e03"
+    },
+    "rose": {
+      "repo": "rose",
+      "commit": "3224dc29f47edcfdd957f65f488d9721c92fdc27",
+      "path": "readme.md",
+      "heading": "# ROSE",
+      "blob": "75294542b17c46c033fa1eef29043c2e42c3f07a"
+    },
+    "mythosoftware": {
+      "repo": "mythosoftware",
+      "commit": "6c7e9f4dfa713c0be6f87cc53bac10bcfe5290d1",
+      "path": "README.md",
+      "heading": "# mytho.software v0.4.6 — unreleased",
+      "blob": "23747946105d723c86a0c5f138497fa29870d753"
+    },
+    "nlhe-poker": {
+      "repo": "nlhe-poker",
+      "commit": "b7489f7982399fe8084ba1763aa9c6a9a741ab3e",
+      "path": "README.md",
+      "heading": "# nlhe-poker",
+      "blob": "e4cb19f75e1c496fd59f863ad8eadeedf7b38e01"
+    }
+  },
+  "extras": [
+    {
+      "name": "Think standalone",
+      "path": "apps/think/index.html",
+      "url": "https://jonesydotexe.github.io/anthrosoftware/apps/think/"
+    },
+    {
+      "name": "CommonWorks dashboard (simulated)",
+      "path": "dashboard/index.html",
+      "url": "https://jonesydotexe.github.io/anthrosoftware/dashboard/"
+    },
+    {
+      "name": "Mytho portfolio",
+      "path": "mytho/site/index.html",
+      "url": "https://jonesydotexe.github.io/anthrosoftware/mytho/site/"
+    }
+  ]
+}

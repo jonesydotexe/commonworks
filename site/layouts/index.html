@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'self'; img-src data:;">
+<link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ .Site.Title }} · {{ .Title }}</title>
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header class="top"><a class="logo" href="./">anthroworks</a>
+<nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#architecture">Architecture</a><a href="#principles">Principles</a><a href="./docs/">Documentation</a><a href="./research/">Research</a><a href="./projects/">Project directory</a><a href="./applications/">Applications</a><a href="https://github.com/jonesydotexe/commonworks">Source ↗</a></nav></header>
+<div class="body">
+<aside class="sidebar"><nav aria-label="Workspace navigation"><p class="label">CommonWorks</p>
+<a href="#overview">Overview</a><a href="./registry/">Project registry</a><a href="#architecture">Architecture</a><a href="./docs/">Documentation</a><a href="./research/">Research</a>
+<p class="label workspace">Workspaces</p>
+{{ range site.Data.home.projects }}{{ with .url }}<a href="{{ . }}">{{ end }}{{ if .url }}{{ .name }} ↗</a>{{ end }}{{ end }}
+</nav></aside>
+<main id="overview">
+<p class="label">Independent research &amp; development</p><h1>{{ .Title }}</h1>
+<div class="lead">{{ .Content }}</div>
+<section id="principles" aria-label="Principles"><span>Open by default</span><span>Evidence-led</span><span>Minimal by design</span></section>
+<section id="projects"><div class="section-heading"><h2>Projects</h2><a href="./registry/" class="label">Registry →</a></div>
+<p><a href="./registry/">Read full registry</a> · <a href="./demo/">Interactive demo (requires JavaScript)</a></p>
+<p class="snapshot">Registry snapshot: {{ site.Data.home.as_of }} · Approval {{ site.Data.home.approval }}.</p>
+<ul class="projects">
+{{ range site.Data.home.projects }}
+<li>{{ if .url }}<a class="project" href="{{ .url }}">{{ else }}<div class="project">{{ end }}
+<span class="symbol" aria-hidden="true">{{ .symbol }}</span><div><strong>{{ .name }}</strong><p>{{ .description }}{{ if .dormant }} · Dormant research proposal{{ end }}</p></div>{{ if .url }}<span class="arrow" aria-hidden="true">↗</span></a>{{ else }}</div>{{ end }}</li>
+{{ end }}
+</ul>
+</section>
+<section id="architecture"><div class="section-heading"><h2>AnthroSoftware architecture</h2></div>
+<p><a href="./applications/">Browse all 125 operations</a></p><div class="architecture"><div><b>5</b><span>Domains</span></div><div><b>25</b><span>Applications</span></div><div><b>125</b><span>Operations</span></div></div>
+</section>
+</main></div>
+<footer><span>CommonWorks · Open knowledge</span><span>Hugo · GitHub Pages · DEV candidate</span></footer>
+</body></html>

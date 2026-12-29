@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "gates": {
+    "mytho_reuse": {
+      "status": "approved",
+      "evidence": "Repository owner Alex confirmed 2026-12-29 permission to redistribute the pinned local Mytho token adapter from ad646190b948c0ea04d8f4891adcab87a97ee91d for the public AnthroWorks site only. No general upstream licence inferred."
+    },
+    "taxonomy_reuse": {
+      "status": "approved",
+      "evidence": "Repository owner Alex confirmed 2026-12-29 permission to redistribute the pinned AnthroSoftware taxonomy snapshot from d827fb25241e0171ab723ca14320ff0f2a8bb5b7 for the public AnthroWorks site only. No general upstream licence inferred."
+    },
+    "public_inventory": {
+      "status": "approved",
+      "evidence": "Alex approved AnthroWorks publishing label and the exact 18-file inventory with private context excluded on 2026-12-29. Not a governance rename, integration approval or release authorisation."
+    },
+    "manual_accessibility_devices": {
+      "status": "approved",
+      "evidence": "Owner Alex attested on 2026-12-29 that manual acceptance of the WEB-008 candidate was done and all good, on his own computer and phone, and confirmed keyboard-only navigation and screen-reader testing. Owner-reported acceptance; no issues reported. Exact device models, OS/browser and screen-reader names/versions, orientations, individual route results and test logs were not supplied. Not independently witnessed, not WCAG certification, not authority to merge or publish. See site/web-009.md."
+    },
+    "external_links": {
+      "status": "approved",
+      "evidence": "Alex accepted bounded website-level routing acceptance 2026-12-29, not certification of upstream application operations. 25/25 live demo fragments selected matching workspace and Python ready; 34/34 linked GitHub source files resolved using authenticated connector; all seven linked repositories public; two ColdStack pages rendered, seven other public references resolved. Obsolete FCA reference corrected to live official RFCCBS 3.2, verified in browser, with accessible historical November 2015 guidance PDF containing summary of requirements, retrieved via web. Current Handbook site requires JS. External sites are not under this site's Lynx control."
+    },
+    "rollback_fallback": {
+      "status": "approved",
+      "evidence": "Owner approved preparing the two-route legacy MAIN fallback 2026-12-29. Original run 50580427777 artifact unavailable; reconstructed public bytes verified against deployed per-file logs. See site/web-007.md. Not approval to publish fallback. Alex additionally accepted documented two-route rollback impact on 2026-12-29; Hugo-only routes temporarily disappear. Not authority to execute rollback."
+    },
+    "environment_protection": {
+      "status": "approved",
+      "evidence": "Read-only GitHub github-pages environment inspection on 2026-12-29: selected branches/tags, main only (1 branch, 0 tags), required reviewers and wait timer off, administrator bypass allowed. Alex accepted existing policy for proposal on 2026-12-29. Protected MAIN and exact SHA/digest/explicit publish policy still required; reverify before release. No settings change, merge or publish approval."
+    }
+  }
+}
